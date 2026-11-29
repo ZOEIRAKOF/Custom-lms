@@ -1,5 +1,5 @@
 -- ============================================================
--- 🎵 SISTEMA DE MÚSICAS CUSTOM — v54 (AMY CINEMÁTICA + CORREÇÕES)
+-- 🎵 SISTEMA DE MÚSICAS CUSTOM — v56 (CINEMÁTICA AJUSTADA + LOOP TOTAL)
 -- ============================================================
 local SoundService = game:GetService("SoundService")
 local RunService = game:GetService("RunService")
@@ -25,7 +25,7 @@ local ID_IMG_AMY_WIN = ""
 local ID_IMG_SONIC_RUN = "rbxassetid://87253089788771"
 local ID_IMG_LIMIT = "rbxassetid://15123356185"
 local ID_IMG_KNUCKLES = "rbxassetid://97961237097364"
-local ID_IMG_AMY_MEMORY = "rbxassetid://11203466153" -- 🆕 Imagem da memória da Amy
+local ID_IMG_AMY_MEMORY = "rbxassetid://11203466153"
 
 local ID_IMG_BLAZE_BG = "rbxassetid://81825919660409"
 local ID_IMG_SILVER_PROMISE = "rbxassetid://126898419831417"
@@ -49,13 +49,13 @@ local VERMELHO = Color3.fromRGB(255, 45, 45)
 local FOGO = Color3.fromRGB(255, 130, 30)
 local PRATA = Color3.fromRGB(180, 220, 255)
 local ROXO_ALMA = Color3.fromRGB(180, 100, 255)
-local ROSA_AMY = Color3.fromRGB(255, 100, 180) -- 🆕 Cor da Amy
+local ROSA_AMY = Color3.fromRGB(255, 100, 180)
 
 local imagensParaPreload = {ID_IMG_SONIC_RUN, ID_IMG_LIMIT, ID_IMG_FURY, ID_IMG_TAILS, ID_IMG_AMY, ID_IMG_DEAD, ID_IMG_METAL, ID_ROBOS, ID_EGGMAN, ID_IMG_BLAZE_BG, ID_IMG_SILVER_PROMISE, ID_IMG_KNUCKLES, ID_IMG_AMY_MEMORY}
 task.spawn(function() pcall(function() ContentProvider:PreloadAsync(imagensParaPreload) end) end)
 
 local MUSICAS = {
-	{nome = "DAMSEL IN DISTRESS", personagem = "Amy", url = "https://raw.githubusercontent.com/ZOEIRAKOF/Custom-lms/cf3cec43d96ff386893c0b7830e40476cb5f1445/Outcome_Memories_OST_-_63._DAMSEL_IN_DISTRESS_Amy_s_old_LMS_theme_(mp3.pm).mp3", arquivo = "amy_damsel.mp3", lms = "Amy", volume = 1.0, robos = {}, cor = ROSA_AMY, legendaEstilo = "amy", placa = { inicio = 82.0, fim = 142.0 }, eventosAmy = true},
+	{nome = "DAMSEL IN DISTRESS", personagem = "Amy", url = "https://raw.githubusercontent.com/ZOEIRAKOF/Custom-lms/cf3cec43d96ff386893c0b7830e40476cb5f1445/Outcome_Memories_OST_-_63._DAMSEL_IN_DISTRESS_Amy_s_old_LMS_theme_(mp3.pm).mp3", arquivo = "amy_damsel.mp3", lms = "Amy", volume = 1.0, robos = {}, cor = ROSA_AMY, legendaEstilo = "amy", placa = { inicio = 82.0, fim = 240.0 }, eventosAmy = true},
 	{nome = "No Hes-EGG-tation", personagem = "Eggman", url = "https://raw.githubusercontent.com/ZOEIRAKOF/Custom-lms/73d307155573a292cf81aa8a911efec546944c72/No%20Hes-EGG-tation%20(feat.%20Midwaygem).mp3", arquivo = "eggman.mp3", lms = "Eggman", volume = 1.0, robos = {63, 65, 68, 71, 76, 78, 81}, cor = Color3.fromRGB(255, 150, 50)},
 	{nome = "YOU CAN'T DO ANYTHING", personagem = "Metal Sonic", url = "https://raw.githubusercontent.com/ZOEIRAKOF/Custom-lms/09ba1196d7c61721a18bff12acc96208bb8dc811/YOU%20CAN'T%20DO%20ANYTHING%20(METAL%20LMS)%20-%20FRACTURED%20GENESIS%20OST.mp3", arquivo = "metal_lms.mp3", lms = "MetalSonic", volume = 1.0, robos = {}, cor = Color3.fromRGB(0, 255, 255)},
 	{nome = "FEEL THE FURY", personagem = "Knuckles", url = "https://raw.githubusercontent.com/ZOEIRAKOF/Custom-lms/e2597904d632c14ddb615cd17ed0275dbb42cf8b/ThatGuyRamon_MrGoodbarz_Martin_T._-_Feel_The_Fury_Removed_-_Outcome_Memories_OST_(mp3.pm)%20(1).mp3", arquivo = "knuckles_fury.mp3", lms = "Knuckles", volume = 1.0, robos = {}, cor = Color3.fromRGB(255, 50, 50), eventosKnuckles = true, knucklesImageTime = 53.0},
@@ -170,7 +170,7 @@ for _, info in ipairs(MUSICAS) do
 			local som = Instance.new("Sound")
 			som.Name = info.nome
 			som.SoundId = soundId
-			som.Looped = true
+			som.Looped = true -- ✅ LOOP ATIVADO
 			som.Volume = info.volume
 			som.Parent = SoundService
 			table.insert(musicasBaixadas, { som = som, info = info })
@@ -189,9 +189,9 @@ repeat task.wait(0.5) until (totalBaixadas + totalFalhas) >= #MUSICAS
 local placaEstado = "off"
 local placaGroup, placaTweens, placaJaMostrada = nil, {}, false
 local sonicFeitos, knucklesFeitos, silverFeitos, amyFeitos = {}, {}, {}, {}
-local POS_AMY = UDim2.new(0.42, 0, 0.80, 0)
-local POS_EXE = UDim2.new(0.58, 0, 0.80, 0)
-local POS_VS  = UDim2.new(0.50, 0, 0.80, 0)
+local POS_AMY = UDim2.new(0.42, 0, 0.85, 0)
+local POS_EXE = UDim2.new(0.58, 0, 0.85, 0)
+local POS_VS  = UDim2.new(0.50, 0, 0.85, 0)
 
 local gui = Instance.new("ScreenGui")
 gui.Name = "MusicasCustomGui"; gui.ResetOnSpawn = false; gui.IgnoreGuiInset = true; gui.DisplayOrder = 500
@@ -308,7 +308,7 @@ imgTails.ImageTransparency = 0.28; imgTails.Visible = false; imgTails.ZIndex = 2
 local imgKnuckles = Instance.new("ImageLabel")
 imgKnuckles.Size = UDim2.new(1.12, 0, 1.05, 0); imgKnuckles.Position = UDim2.new(-0.06, 0, -0.025, 0)
 imgKnuckles.BackgroundTransparency = 1; imgKnuckles.Image = ID_IMG_KNUCKLES; imgKnuckles.ScaleType = Enum.ScaleType.Crop
-imgKnuckles.ImageTransparency = 0.85; imgKnuckles.Visible = false; imgKnuckles.ZIndex = 2; imgKnuckles.Parent = gui -- ✅ 85% transparente
+imgKnuckles.ImageTransparency = 0.85; imgKnuckles.Visible = false; imgKnuckles.ZIndex = 2; imgKnuckles.Parent = gui
 
 local function flashTela(duracao, cor)
 	duracao = duracao or 0.16
@@ -320,7 +320,7 @@ local function flashTela(duracao, cor)
 end
 
 -- ============================================================
--- 🌸 PLACA AMY vs EXE (SEM CONTADORES)
+-- 🌸 PLACA AMY vs EXE
 -- ============================================================
 local amySide, exeSide, placaAmyImg, placaExeImg, placaAmyFrame, placaExeFrame, vsLabel = nil, nil, nil, nil, nil, nil, nil
 
@@ -355,14 +355,14 @@ local function construirPlaca(nomeExe, imgExe)
 	placaGroup = Instance.new("CanvasGroup"); placaGroup.Name = "PlacaAmyLMS"; placaGroup.Size = UDim2.new(1, 0, 1, 0)
 	placaGroup.BackgroundTransparency = 1; placaGroup.GroupTransparency = 0; placaGroup.ZIndex = 30; placaGroup.Parent = gui
 	local function criarLado(nome, imagem, cor, pos)
-		local side = Instance.new("Frame"); side.Name = nome; side.Size = UDim2.new(0, 130, 0, 175)
+		local side = Instance.new("Frame"); side.Name = nome; side.Size = UDim2.new(0, 110, 0, 150)
 		side.AnchorPoint = Vector2.new(0.5, 0.5); side.Position = pos; side.BackgroundTransparency = 1; side.Parent = placaGroup
-		local lblNome = Instance.new("TextLabel"); lblNome.Size = UDim2.new(1, 0, 0, 18); lblNome.Position = UDim2.new(0.5, 0, 0, 0)
+		local lblNome = Instance.new("TextLabel"); lblNome.Size = UDim2.new(1, 0, 0, 16); lblNome.Position = UDim2.new(0.5, 0, 0, 0)
 		lblNome.AnchorPoint = Vector2.new(0.5, 0); lblNome.BackgroundTransparency = 1; lblNome.Text = nome
-		lblNome.TextColor3 = cor; lblNome.TextStrokeTransparency = 0; lblNome.Font = Enum.Font.GothamBold; lblNome.TextSize = 13; lblNome.Parent = side
-		local img = Instance.new("ImageLabel"); img.Size = UDim2.new(0, 100, 0, 100); img.Position = UDim2.new(0.5, 0, 0, 22)
+		lblNome.TextColor3 = cor; lblNome.TextStrokeTransparency = 0; lblNome.Font = Enum.Font.GothamBold; lblNome.TextSize = 12; lblNome.Parent = side
+		local img = Instance.new("ImageLabel"); img.Size = UDim2.new(0, 85, 0, 85); img.Position = UDim2.new(0.5, 0, 0, 18)
 		img.AnchorPoint = Vector2.new(0.5, 0); img.BackgroundTransparency = 1; img.Image = imagem; img.ScaleType = Enum.ScaleType.Fit; img.Parent = side
-		local placa = Instance.new("Frame"); placa.Size = UDim2.new(0, 120, 0, 24); placa.Position = UDim2.new(0.5, 0, 1, -26)
+		local placa = Instance.new("Frame"); placa.Size = UDim2.new(0, 100, 0, 20); placa.Position = UDim2.new(0.5, 0, 1, -22)
 		placa.AnchorPoint = Vector2.new(0.5, 0); placa.BackgroundColor3 = Color3.fromRGB(18, 10, 16); placa.BackgroundTransparency = 0.25; placa.Visible = true; placa.Parent = side
 		Instance.new("UICorner", placa).CornerRadius = UDim.new(0, 6)
 		local stroke = Instance.new("UIStroke", placa); stroke.Color = cor; stroke.Thickness = 1
@@ -370,10 +370,10 @@ local function construirPlaca(nomeExe, imgExe)
 	end
 	amySide, placaAmyImg, placaAmyFrame = criarLado("AMY", ID_IMG_AMY, ROSA_AMY, POS_AMY)
 	exeSide, placaExeImg, placaExeFrame = criarLado(nomeExe, imgExe, Color3.fromRGB(255, 70, 70), POS_EXE)
-	vsLabel = Instance.new("TextLabel"); vsLabel.Size = UDim2.new(0, 60, 0, 40); vsLabel.AnchorPoint = Vector2.new(0.5, 0.5)
+	vsLabel = Instance.new("TextLabel"); vsLabel.Size = UDim2.new(0, 50, 0, 34); vsLabel.AnchorPoint = Vector2.new(0.5, 0.5)
 	vsLabel.Position = POS_VS; vsLabel.BackgroundTransparency = 1; vsLabel.Text = "VS"
 	vsLabel.TextColor3 = Color3.fromRGB(255, 255, 255); vsLabel.Font = Enum.Font.GothamBlack
-	vsLabel.TextSize = 22; vsLabel.TextTransparency = 1; vsLabel.TextStrokeTransparency = 1; vsLabel.Parent = placaGroup
+	vsLabel.TextSize = 20; vsLabel.TextTransparency = 1; vsLabel.TextStrokeTransparency = 1; vsLabel.Parent = placaGroup
 end
 
 local function mostrarPlacaAmy()
@@ -433,7 +433,7 @@ local function pararTodas()
 end
 
 -- ============================================================
--- 🎯 STUN REAL & CONSOLE (SEGURO)
+-- 🎯 STUN REAL & CONSOLE
 -- ============================================================
 local stunAtivo, ultimoStun, exeStunado = false, 0, nil
 local function detectarStunReal()
@@ -608,28 +608,23 @@ local function efeitoFuryKnuckles()
 end
 
 -- ============================================================
--- 🌸 🆕 EFEITOS CINEMÁTICOS DA AMY
+-- 🌸 EFEITOS CINEMÁTICOS DA AMY (CINEMATOGRÁFICO AJUSTADO)
 -- ============================================================
 
--- 00:38-01:00: Suspense dramático com câmera tremendo de medo
 local function efeitoSuspenseAmy()
 	task.spawn(function()
 		local t0 = tick()
 		while tick() - t0 < 22 do
 			tremerCamera(0.8 + math.random() * 0.5, 0.3)
 			vinheta(Color3.fromRGB(80, 0, 40), 0.5, 0.3)
-			if math.random() > 0.85 then
-				flashTela(0.08, Color3.fromRGB(150, 0, 80))
-			end
+			if math.random() > 0.85 then flashTela(0.08, Color3.fromRGB(150, 0, 80)) end
 			task.wait(0.25)
 		end
 	end)
 end
 
--- 01:00: Abertura foda com nome "Amy Rose" + efeito Pokémon
 local function efeitoAberturaAmy()
 	task.spawn(function()
-		-- Nome separado na tela
 		local amy = Instance.new("TextLabel")
 		amy.Size = UDim2.new(0, 300, 0, 80)
 		amy.Position = UDim2.new(-0.3, 0, 0.4, 0)
@@ -656,13 +651,11 @@ local function efeitoAberturaAmy()
 		rose.ZIndex = 50
 		rose.Parent = gui
 		
-		-- Junta no centro
 		TweenService:Create(amy, TweenInfo.new(1.5, Enum.EasingStyle.Back, Enum.EasingDirection.Out), {Position = UDim2.new(0.2, 0, 0.4, 0)}):Play()
 		TweenService:Create(rose, TweenInfo.new(1.5, Enum.EasingStyle.Back, Enum.EasingDirection.Out), {Position = UDim2.new(0.55, 0, 0.4, 0)}):Play()
 		
 		task.wait(1.5)
 		
-		-- Efeito de captura Pokémon (estrelinhas)
 		for i = 1, 30 do
 			task.spawn(function()
 				local star = Instance.new("TextLabel")
@@ -690,7 +683,6 @@ local function efeitoAberturaAmy()
 		
 		task.wait(2)
 		
-		-- Gira e desce rápido
 		TweenService:Create(amy, TweenInfo.new(0.8, Enum.EasingStyle.Quad, Enum.EasingDirection.In), {Rotation = 360, Position = UDim2.new(0.2, 0, 1.5, 0), TextTransparency = 1}):Play()
 		TweenService:Create(rose, TweenInfo.new(0.8, Enum.EasingStyle.Quad, Enum.EasingDirection.In), {Rotation = -360, Position = UDim2.new(0.55, 0, 1.5, 0), TextTransparency = 1}):Play()
 		
@@ -701,12 +693,10 @@ local function efeitoAberturaAmy()
 	end)
 end
 
--- 01:00-01:11: Ondas de som dinâmicas nas bordas
 local function efeitoOndasDinamicas()
 	task.spawn(function()
 		local t0 = tick()
 		while tick() - t0 < 11 do
-			-- Borda esquerda (rosa)
 			local left = Instance.new("Frame")
 			left.Size = UDim2.new(0, math.random(20, 60), 0, math.random(100, 300))
 			left.Position = UDim2.new(0, 0, math.random(0, 100)/100, 0)
@@ -718,7 +708,6 @@ local function efeitoOndasDinamicas()
 			TweenService:Create(left, TweenInfo.new(0.8, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {BackgroundTransparency = 1}):Play()
 			task.delay(0.8, function() if left then left:Destroy() end end)
 			
-			-- Borda direita (ciano)
 			local right = Instance.new("Frame")
 			right.Size = UDim2.new(0, math.random(20, 60), 0, math.random(100, 300))
 			right.Position = UDim2.new(1, 0, math.random(0, 100)/100, 0)
@@ -733,7 +722,6 @@ local function efeitoOndasDinamicas()
 			task.wait(0.15)
 		end
 		
-		-- Perto de 01:11, tela pisca rápido
 		for i = 1, 8 do
 			flashTela(0.05, ROSA_AMY)
 			task.wait(0.08)
@@ -741,7 +729,7 @@ local function efeitoOndasDinamicas()
 	end)
 end
 
--- 01:11-01:22: Bordas cinematográficas pretas
+-- 🆕 CINEMATOGRÁFICO AJUSTADO: BORDAS MENORES (45px) E DURAÇÃO MAIOR (30s)
 local function efeitoCinematografico()
 	task.spawn(function()
 		local top = Instance.new("Frame")
@@ -763,10 +751,12 @@ local function efeitoCinematografico()
 		bottom.ZIndex = 40
 		bottom.Parent = gui
 		
-		TweenService:Create(top, TweenInfo.new(1.5, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {Size = UDim2.new(1, 0, 0, 80)}):Play()
-		TweenService:Create(bottom, TweenInfo.new(1.5, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {Size = UDim2.new(1, 0, 0, 80)}):Play()
+		-- ✅ BORDAS MENORES: 45px em vez de 80px
+		TweenService:Create(top, TweenInfo.new(1.5, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {Size = UDim2.new(1, 0, 0, 45)}):Play()
+		TweenService:Create(bottom, TweenInfo.new(1.5, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {Size = UDim2.new(1, 0, 0, 45)}):Play()
 		
-		task.wait(11)
+		-- ✅ DURAÇÃO MAIOR: 30 segundos em vez de 11
+		task.wait(30)
 		
 		TweenService:Create(top, TweenInfo.new(1), {Size = UDim2.new(1, 0, 0, 0)}):Play()
 		TweenService:Create(bottom, TweenInfo.new(1), {Size = UDim2.new(1, 0, 0, 0)}):Play()
@@ -778,12 +768,10 @@ local function efeitoCinematografico()
 	end)
 end
 
--- 01:22-02:00: Efeitos surpreendentes por fora da placa
 local function efeitoSurpresaAmy1()
 	task.spawn(function()
 		local t0 = tick()
 		while tick() - t0 < 38 do
-			-- Corações rosa flutuando
 			if math.random() > 0.7 then
 				task.spawn(function()
 					local heart = Instance.new("TextLabel")
@@ -804,25 +792,18 @@ local function efeitoSurpresaAmy1()
 				end)
 			end
 			
-			-- Linhas de velocidade rosa ocasionais
-			if math.random() > 0.9 then
-				linhasVelocidade(8, ROSA_AMY, 0.5)
-			end
+			if math.random() > 0.9 then linhasVelocidade(8, ROSA_AMY, 0.5) end
 			
 			task.wait(0.3)
 		end
 	end)
 end
 
--- 02:00-02:21: Imagem da memória da Amy + promessa
 local function efeitoMemoriaAmy()
 	task.spawn(function()
-		-- Piscada na tela
 		flashTela(0.3, ROSA_AMY)
-		
 		task.wait(0.5)
 		
-		-- Imagem pequena no canto
 		local img = Instance.new("ImageLabel")
 		img.Size = UDim2.new(0, 180, 0, 180)
 		img.Position = UDim2.new(0.85, 0, 0.15, 0)
@@ -830,18 +811,16 @@ local function efeitoMemoriaAmy()
 		img.Image = ID_IMG_AMY_MEMORY
 		img.BackgroundTransparency = 1
 		img.ImageTransparency = 0.3
-		img.ImageColor3 = Color3.fromRGB(180, 180, 180) -- Cinza de lembrança
+		img.ImageColor3 = Color3.fromRGB(180, 180, 180)
 		img.ScaleType = Enum.ScaleType.Fit
 		img.ZIndex = 45
 		img.Parent = gui
 		
-		-- Borda rosa ao redor da imagem
 		local stroke = Instance.new("UIStroke", img)
 		stroke.Color = ROSA_AMY
 		stroke.Thickness = 3
 		stroke.Transparency = 0.3
 		
-		-- Frase embaixo da imagem
 		local txt = Instance.new("TextLabel")
 		txt.Size = UDim2.new(0, 400, 0, 60)
 		txt.Position = UDim2.new(0.85, 0, 0.35, 0)
@@ -857,11 +836,9 @@ local function efeitoMemoriaAmy()
 		txt.ZIndex = 46
 		txt.Parent = gui
 		
-		-- Aparece suavemente
 		TweenService:Create(img, TweenInfo.new(1.5, Enum.EasingStyle.Sine), {ImageTransparency = 0.2}):Play()
 		TweenService:Create(txt, TweenInfo.new(2, Enum.EasingStyle.Sine), {TextTransparency = 0}):Play()
 		
-		-- Efeito de brilho pulsante na imagem
 		task.spawn(function()
 			local t0 = tick()
 			while tick() - t0 < 20 do
@@ -883,61 +860,38 @@ local function efeitoMemoriaAmy()
 	end)
 end
 
--- 02:21-02:46: Suspense e correr
 local function efeitoCorrerAmy()
 	task.spawn(function()
 		local t0 = tick()
 		while tick() - t0 < 25 do
-			-- Tremor intenso
 			tremerCamera(1.2 + math.random() * 0.8, 0.2)
-			
-			-- Linhas de velocidade rápidas
 			linhasVelocidade(15, ROSA_AMY, 0.4)
-			
-			-- Flash ocasional
-			if math.random() > 0.85 then
-				flashTela(0.08, Color3.fromRGB(255, 150, 200))
-			end
-			
-			-- Vinheta rosa pulsante
+			if math.random() > 0.85 then flashTela(0.08, Color3.fromRGB(255, 150, 200)) end
 			vinheta(ROSA_AMY, 0.5, 0.25)
-			
 			task.wait(0.2)
 		end
 	end)
 end
 
--- 02:46-02:57: Suspense e drama
 local function efeitoDramaAmy()
 	task.spawn(function()
-		-- Vinheta escura pesada
 		vinheta(Color3.fromRGB(60, 0, 30), 11, 0.7)
-		
-		-- Tremor lento e pesado
 		tremerCamera(0.6, 11)
-		
-		-- Flash vermelho/rosa dramático
 		task.spawn(function()
 			local t0 = tick()
 			while tick() - t0 < 11 do
-				if math.random() > 0.7 then
-					flashTela(0.15, Color3.fromRGB(180, 0, 80))
-				end
+				if math.random() > 0.7 then flashTela(0.15, Color3.fromRGB(180, 0, 80)) end
 				task.wait(0.4)
 			end
 		end)
-		
-		-- Brasas rosa subindo
 		brasas(40, ROSA_AMY, 11)
 	end)
 end
 
--- 02:57-03:48: Parte final surpreendente
 local function efeitoFinalAmy()
 	task.spawn(function()
 		local t0 = tick()
 		while tick() - t0 < 51 do
-			-- Explosões de corações
 			if math.random() > 0.8 then
 				task.spawn(function()
 					for i = 1, 8 do
@@ -963,34 +917,86 @@ local function efeitoFinalAmy()
 				end)
 			end
 			
-			-- Ondas de choque rosa
-			if math.random() > 0.9 then
-				aneisSonic(3, ROSA_AMY, 1.2)
-			end
-			
-			-- Vinheta rosa suave
+			if math.random() > 0.9 then aneisSonic(3, ROSA_AMY, 1.2) end
 			vinheta(ROSA_AMY, 0.8, 0.2)
-			
 			task.wait(0.5)
 		end
 		
-		-- Final épico
 		flashTela(0.8, Color3.fromRGB(255, 200, 230))
 		aneisSonic(10, ROSA_AMY, 2.0)
 		tremerCamera(1.5, 1.0)
+		
+		vinheta(ROSA_AMY, 15, 0.3)
+		
+		task.spawn(function()
+			local t0 = tick()
+			while tick() - t0 < 15 do
+				task.spawn(function()
+					local heart = Instance.new("TextLabel")
+					heart.Size = UDim2.new(0, 40, 0, 40)
+					heart.Position = UDim2.new(math.random(10, 90)/100, 0, 1.1, 0)
+					heart.BackgroundTransparency = 1
+					heart.Text = "❤"
+					heart.TextColor3 = ROSA_AMY
+					heart.TextSize = math.random(25, 45)
+					heart.ZIndex = 35
+					heart.Parent = gui
+					
+					TweenService:Create(heart, TweenInfo.new(math.random(5, 8), Enum.EasingStyle.Linear), {
+						Position = UDim2.new(heart.Position.X.Scale + math.random(-15, 15)/100, 0, -0.3, 0),
+						TextTransparency = 1
+					}):Play()
+					task.delay(8, function() if heart then heart:Destroy() end end)
+				end)
+				task.wait(0.2)
+			end
+		end)
 	end)
 end
 
+local particulasAmyAtivas = false
+local function iniciarParticulasAmy()
+	if particulasAmyAtivas then return end
+	particulasAmyAtivas = true
+	task.spawn(function()
+		while particulasAmyAtivas and musicaAtual and musicaAtual.info.eventosAmy do
+			task.spawn(function()
+				local p = Instance.new("Frame")
+				p.Size = UDim2.new(0, math.random(3, 8), 0, math.random(3, 8))
+				p.BackgroundColor3 = ROSA_AMY
+				p.BackgroundTransparency = 0.4
+				p.BorderSizePixel = 0
+				p.AnchorPoint = Vector2.new(0.5, 0.5)
+				p.Position = UDim2.new(math.random(0, 100)/100, 0, 1.1, 0)
+				p.ZIndex = 5
+				p.Parent = gui
+				Instance.new("UICorner", p).CornerRadius = UDim.new(1, 0)
+				
+				TweenService:Create(p, TweenInfo.new(math.random(6, 10), Enum.EasingStyle.Linear), {
+					Position = UDim2.new(p.Position.X.Scale + math.random(-15, 15)/100, 0, -0.2, 0),
+					BackgroundTransparency = 1
+				}):Play()
+				task.delay(10, function() if p then p:Destroy() end end)
+			end)
+			task.wait(0.4)
+		end
+	end)
+end
+
+local function pararParticulasAmy()
+	particulasAmyAtivas = false
+end
+
 local EVENTOS_AMY = {
-	{t = 38.0, tipo = "suspense"},        -- 00:38
-	{t = 60.0, tipo = "abertura"},        -- 01:00
-	{t = 60.0, tipo = "ondas"},           -- 01:00
-	{t = 71.0, tipo = "cinematografico"}, -- 01:11
-	{t = 82.0, tipo = "surpresa1"},       -- 01:22
-	{t = 120.0, tipo = "memoria"},        -- 02:00
-	{t = 141.0, tipo = "correr"},         -- 02:21
-	{t = 166.0, tipo = "drama"},          -- 02:46
-	{t = 177.0, tipo = "final"},          -- 02:57
+	{t = 38.0, tipo = "suspense"},
+	{t = 60.0, tipo = "abertura"},
+	{t = 60.0, tipo = "ondas"},
+	{t = 71.0, tipo = "cinematografico"},
+	{t = 82.0, tipo = "surpresa1"},
+	{t = 120.0, tipo = "memoria"},
+	{t = 141.0, tipo = "correr"},
+	{t = 166.0, tipo = "drama"},
+	{t = 177.0, tipo = "final"},
 }
 
 local function eventoAmy(ev)
@@ -1022,6 +1028,7 @@ end)
 -- ============================================================
 RunService.Heartbeat:Connect(function()
 	if musicaAtual and musicaAtual.som then
+		-- ✅ GARANTE QUE A MÚSICA CUSTOM CONTINUE TOCANDO (LOOP)
 		if not musicaAtual.som.IsPlaying then musicaAtual.som:Play() end
 
 		local tempo = musicaAtual.som.TimePosition
@@ -1053,19 +1060,16 @@ RunService.Heartbeat:Connect(function()
 			else if knucklesImageAtiva then knucklesImageAtiva = false; imgKnuckles.Visible = false; pararMovimentoCortinaKnuckles() end end
 		else if knucklesImageAtiva then knucklesImageAtiva = false; imgKnuckles.Visible = false; pararMovimentoCortinaKnuckles() end end
 
-		-- ⚡ EVENTOS SONIC
 		if musicaAtual.info.eventosSonic then
 			if tempo < 2 and next(sonicFeitos) ~= nil then sonicFeitos = {} end
 			for i, ev in ipairs(EVENTOS_SONIC) do if not sonicFeitos[i] and tempo >= ev.t then sonicFeitos[i] = true; task.spawn(eventoSonic, ev) end end
 		end
 
-		-- 🔥 EVENTOS KNUCKLES
 		if musicaAtual.info.eventosKnuckles then
 			if tempo < 2 and next(knucklesFeitos) ~= nil then knucklesFeitos = {} end
 			for i, ev in ipairs(EVENTOS_KNUCKLES) do if not knucklesFeitos[i] and tempo >= ev.t then knucklesFeitos[i] = true; task.spawn(eventoKnuckles, ev) end end
 		end
 
-		-- 🔮 EVENTOS SILVER
 		if musicaAtual.info.eventosSilver then
 			if tempo < 2 and next(silverFeitos) ~= nil then silverFeitos = {} end
 			for i, ev in ipairs(EVENTOS_SILVER) do 
@@ -1076,7 +1080,6 @@ RunService.Heartbeat:Connect(function()
 			end
 		end
 
-		-- 🌸 EVENTOS AMY
 		if musicaAtual.info.eventosAmy then
 			if tempo < 2 and next(amyFeitos) ~= nil then amyFeitos = {} end
 			for i, ev in ipairs(EVENTOS_AMY) do 
@@ -1085,6 +1088,7 @@ RunService.Heartbeat:Connect(function()
 					task.spawn(eventoAmy, ev) 
 				end 
 			end
+			iniciarParticulasAmy()
 		end
 
 		local cfgPlaca = musicaAtual.info.placa
@@ -1137,12 +1141,13 @@ RunService.Heartbeat:Connect(function()
 	else
 		labelLetraContainer.Visible = false; grandeFrame.Visible = false; grandeAtivo = false; imgFury.Visible = false; imgTails.Visible = false; imgKnuckles.Visible = false
 		legendaVisivel = false; furyAnterior = false; tailsImageAtiva = false; knucklesImageAtiva = false; ultimaLetra = ""; pararMovimentoCortina(); pararMovimentoCortinaKnuckles(); esconderPlacaInstant()
+		pararParticulasAmy()
 		if textoEspecialAtivo then textoEspecialAtivo = false; for _, lbl in ipairs(letrasEspeciais) do if lbl then lbl:Destroy() end end; letrasEspeciais = {} end
 	end
 end)
 
 -- ============================================================
--- 🤖 LOOP AUTOMÁTICO DAS MÚSICAS
+-- 🤖 LOOP AUTOMÁTICO (LOOP TOTAL - SÓ PARA QUANDO MORRER OU ROUND ACABAR)
 -- ============================================================
 local musicaAutoAtiva, somLmsOrigem, travaAteParar = false, nil, false
 
@@ -1163,13 +1168,15 @@ end
 
 local function pararLms(motivo)
 	if placaEstado == "ativa" or placaEstado == "entrando" then 
-		if motivo == "morri / char removido" then
-			finalizarPlaca("exe")
-		else
+		local amyViva = estouVivo()
+		if amyViva then
 			finalizarPlaca("amy")
+		else
+			finalizarPlaca("exe")
 		end
 	end
 	pararTodas(); painel.Visible = false; musicaAutoAtiva = false; somLmsOrigem = nil; travaAteParar = true
+	pararParticulasAmy()
 	pcall(function() RunService:UnbindFromRenderStep("SonicShake") end); if DEBUG_PLACA then print("[PLACA] LMS parada: " .. motivo) end
 end
 
@@ -1180,22 +1187,22 @@ task.spawn(function()
 		if travaAteParar then if not algumLmsTocando(soloTheme) then travaAteParar = false end; continue end
 		
 		if musicaAutoAtiva then
+			-- ✅ SÓ PARA QUANDO MORRER OU ROUND ACABAR (NÃO QUANDO A MÚSICA ORIGINAL ACABA)
 			if not estouVivo() then 
-				pararLms("morri / char removido") 
+				pararLms("Jogador morreu") 
 				continue
 			end
 			
 			local gp = workspace:FindFirstChild("GameProperties")
 			local time = gp and gp:FindFirstChild("Time")
 			if time and time.Value <= 0 then
-				pararLms("GameProperties.Time acabou")
+				pararLms("Round acabou")
 				continue
 			end
 
-			local fonteParou = (not somLmsOrigem) or (not somLmsOrigem.Parent) or (not somLmsOrigem.IsPlaying)
-			if fonteParou then 
-				pararLms("som da LMS parou (fim de round)") 
-			end
+			-- ✅ REMOVIDO: Verificação de fonteParou (música original acabou)
+			-- A música custom continua tocando em loop independente
+			
 			continue
 		end
 		
@@ -1212,5 +1219,5 @@ task.spawn(function()
 	end
 end)
 
-print("✅ v54 COMPLETO Carregado! AMY CINEMÁTICA + CORREÇÕES PLACA + KNUCKLES 85%.")
+print("✅ v56 COMPLETO Carregado! CINEMÁTICA AJUSTADA (45px/30s) + LOOP TOTAL (só para quando morrer/round acabar).")
 print("🎚️ Sync: [ = tarde | ] = cedo | \\ = ver tempo")
