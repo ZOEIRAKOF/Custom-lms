@@ -1,5 +1,5 @@
 -- ============================================================
--- 🎵 SISTEMA DE MÚSICAS CUSTOM — v57 (TODOS OS EFEITOS RESTAURADOS)
+-- 🎵 SISTEMA DE MÚSICAS CUSTOM — v58 (LETRAS ÚNICAS POR PERSONAGEM + BOTÃO DE EMERGÊNCIA)
 -- ============================================================
 local SoundService = game:GetService("SoundService")
 local RunService = game:GetService("RunService")
@@ -16,6 +16,7 @@ local LP = Players.LocalPlayer
 local ID_ROBOS = "rbxassetid://84148947759737"
 local ID_EGGMAN = "rbxassetid://109245181664813"
 local ID_IMG_METAL = "rbxassetid://137952937666632"
+local ID_IMG_METAL_NOVO = "rbxassetid://115537422664130"
 local ID_IMG_SONIC = "rbxassetid://15527181230"
 local ID_IMG_DEAD = "rbxassetid://9903086267"
 local ID_IMG_FURY = "rbxassetid://97961237097364"
@@ -50,17 +51,17 @@ local PRATA = Color3.fromRGB(180, 220, 255)
 local ROXO_ALMA = Color3.fromRGB(180, 100, 255)
 local ROSA_AMY = Color3.fromRGB(255, 100, 180)
 
-local imagensParaPreload = {ID_IMG_SONIC_RUN, ID_IMG_LIMIT, ID_IMG_FURY, ID_IMG_TAILS, ID_IMG_AMY, ID_IMG_DEAD, ID_IMG_METAL, ID_ROBOS, ID_EGGMAN, ID_IMG_BLAZE_BG, ID_IMG_SILVER_PROMISE, ID_IMG_KNUCKLES, ID_IMG_AMY_MEMORY}
+local imagensParaPreload = {ID_IMG_SONIC_RUN, ID_IMG_LIMIT, ID_IMG_FURY, ID_IMG_TAILS, ID_IMG_AMY, ID_IMG_DEAD, ID_IMG_METAL, ID_IMG_METAL_NOVO, "rbxassetid://7007109846", ID_ROBOS, ID_EGGMAN, ID_IMG_BLAZE_BG, ID_IMG_SILVER_PROMISE, ID_IMG_KNUCKLES, ID_IMG_AMY_MEMORY}
 task.spawn(function() pcall(function() ContentProvider:PreloadAsync(imagensParaPreload) end) end)
 
 local MUSICAS = {
 	{nome = "DAMSEL IN DISTRESS", personagem = "Amy", url = "https://raw.githubusercontent.com/ZOEIRAKOF/Custom-lms/cf3cec43d96ff386893c0b7830e40476cb5f1445/Outcome_Memories_OST_-_63._DAMSEL_IN_DISTRESS_Amy_s_old_LMS_theme_(mp3.pm).mp3", arquivo = "amy_damsel.mp3", lms = "Amy", volume = 1.0, robos = {}, cor = ROSA_AMY, legendaEstilo = "amy", placa = { inicio = 82.0, fim = 240.0 }, eventosAmy = true},
-	{nome = "No Hes-EGG-tation", personagem = "Eggman", url = "https://raw.githubusercontent.com/ZOEIRAKOF/Custom-lms/73d307155573a292cf81aa8a911efec546944c72/No%20Hes-EGG-tation%20(feat.%20Midwaygem).mp3", arquivo = "eggman.mp3", lms = "Eggman", volume = 1.0, robos = {63, 65, 68, 71, 76, 78, 81}, cor = Color3.fromRGB(255, 150, 50)},
-	{nome = "YOU CAN'T DO ANYTHING", personagem = "Metal Sonic", url = "https://raw.githubusercontent.com/ZOEIRAKOF/Custom-lms/09ba1196d7c61721a18bff12acc96208bb8dc811/YOU%20CAN'T%20DO%20ANYTHING%20(METAL%20LMS)%20-%20FRACTURED%20GENESIS%20OST.mp3", arquivo = "metal_lms.mp3", lms = "MetalSonic", volume = 1.0, robos = {}, cor = Color3.fromRGB(0, 255, 255)},
-	{nome = "FEEL THE FURY", personagem = "Knuckles", url = "https://raw.githubusercontent.com/ZOEIRAKOF/Custom-lms/e2597904d632c14ddb615cd17ed0275dbb42cf8b/ThatGuyRamon_MrGoodbarz_Martin_T._-_Feel_The_Fury_Removed_-_Outcome_Memories_OST_(mp3.pm)%20(1).mp3", arquivo = "knuckles_fury.mp3", lms = "Knuckles", volume = 1.0, robos = {}, cor = Color3.fromRGB(255, 50, 50), eventosKnuckles = true, knucklesImageTime = 53.0},
-	{nome = "KEEP BELIEVING", personagem = "Tails", url = "https://raw.githubusercontent.com/ZOEIRAKOF/Custom-lms/e7398be5fad5f251ca9f3738923987227a1fc965/KEEP%20BELIEVING%20-%20Rounds%20Of%20Insanity%20OST%20%5BTAILS%20SOLO%20THEME%E2%A7%B8LMS%5D.mp3", arquivo = "keep_believing.mp3", lms = "Tails", volume = 1.0, robos = {}, cor = Color3.fromRGB(255, 180, 40), tailsImageTime = 80.0},
+	{nome = "No Hes-EGG-tation", personagem = "Eggman", url = "https://raw.githubusercontent.com/ZOEIRAKOF/Custom-lms/73d307155573a292cf81aa8a911efec546944c72/No%20Hes-EGG-tation%20(feat.%20Midwaygem).mp3", arquivo = "eggman.mp3", lms = "Eggman", volume = 1.0, robos = {63, 65, 68, 71, 76, 78, 81}, cor = Color3.fromRGB(255, 150, 50), legendaEstilo = "eggman"},
+	{nome = "YOU CAN'T DO ANYTHING", personagem = "Metal Sonic", url = "https://raw.githubusercontent.com/ZOEIRAKOF/Custom-lms/09ba1196d7c61721a18bff12acc96208bb8dc811/YOU%20CAN'T%20DO%20ANYTHING%20(METAL%20LMS)%20-%20FRACTURED%20GENESIS%20OST.mp3", arquivo = "metal_lms.mp3", lms = "MetalSonic", volume = 1.0, robos = {}, cor = Color3.fromRGB(0, 255, 255), legendaEstilo = "metal", eventosMetal = true},
+	{nome = "FEEL THE FURY", personagem = "Knuckles", url = "https://raw.githubusercontent.com/ZOEIRAKOF/Custom-lms/e2597904d632c14ddb615cd17ed0275dbb42cf8b/ThatGuyRamon_MrGoodbarz_Martin_T._-_Feel_The_Fury_Removed_-_Outcome_Memories_OST_(mp3.pm)%20(1).mp3", arquivo = "knuckles_fury.mp3", lms = "Knuckles", volume = 1.0, robos = {}, cor = Color3.fromRGB(255, 50, 50), eventosKnuckles = true, knucklesImageTime = 53.0, legendaEstilo = "knuckles"},
+	{nome = "KEEP BELIEVING", personagem = "Tails", url = "https://raw.githubusercontent.com/ZOEIRAKOF/Custom-lms/e7398be5fad5f251ca9f3738923987227a1fc965/KEEP%20BELIEVING%20-%20Rounds%20Of%20Insanity%20OST%20%5BTAILS%20SOLO%20THEME%E2%A7%B8LMS%5D.mp3", arquivo = "keep_believing.mp3", lms = "Tails", volume = 1.0, robos = {}, cor = Color3.fromRGB(255, 180, 40), tailsImageTime = 80.0, legendaEstilo = "tails"},
 	{nome = "DON'T BLINK JUST GO", personagem = "Sonic", url = "https://raw.githubusercontent.com/ZOEIRAKOF/Custom-lms/e6288ddcef023d42f2f17755311fd62f28905bfc/Don't%20Blink%20Just%20Go%20(feat.%20Rob%20Lundgren)%20(online-audio-converter.com).mp3", arquivo = "sonic_dont_blink.mp3", lms = "Sonic", volume = 1.0, robos = {}, cor = AZUL, legendaEstilo = "sonic", eventosSonic = true},
-	{nome = "IN YOUR DREAMS", personagem = "Silver", url = "https://raw.githubusercontent.com/ZOEIRAKOF/Custom-lms/5ebad80a495ffe620c60ef564aff8fbf94f8ae31/In%20Your%20Dreams%20(online-audio-converter.com).mp3", arquivo = "silver_in_your_dreams.mp3", lms = "Silver", volume = 1.0, robos = {}, cor = PRATA, eventosSilver = true},
+	{nome = "IN YOUR DREAMS", personagem = "Silver", url = "https://raw.githubusercontent.com/ZOEIRAKOF/Custom-lms/5ebad80a495ffe620c60ef564aff8fbf94f8ae31/In%20Your%20Dreams%20(online-audio-converter.com).mp3", arquivo = "silver_in_your_dreams.mp3", lms = "Silver", volume = 1.0, robos = {}, cor = PRATA, eventosSilver = true, legendaEstilo = "silver"},
 }
 
 local LETRAS = {
@@ -87,10 +88,15 @@ local LETRAS = {
 	},
 	["DAMSEL IN DISTRESS"] = {{time = 5.0, text = "I hear your whispers"}, {time = 9.0, text = "through the dark"}, {time = 13.0, text = "(Through the dark)", echo = true}, {time = 16.0, text = "Your heart of poison"}, {time = 20.0, text = ""}},
 	["YOU CAN'T DO ANYTHING"] = {
-		{time = 32.0, text = "HUE HUE"}, {time = 32.5, text = "HEY"}, {time = 33.0, text = "YEAH!"}, {time = 33.8, text = ""}, {time = 36.0, text = "HAHAHA"}, {time = 38.0, text = "YO HO HO"}, {time = 39.0, text = "HO!"}, {time = 39.2, text = ""},
-		{time = 76.0, text = "You can't do Anything"}, {time = 79.0, text = "so don't even try"}, {time = 80.0, text = "GET SOME HELP"}, {time = 82.0, text = ""}, {time = 83.0, text = "DON'T DO WHAT SONIC DOES"}, {time = 86.0, text = "SONIC"}, {time = 87.0, text = "DEAD OR LIVE"}, {time = 87.5, text = ""},
-		{time = 88.0, text = "IS MINE."}, {time = 88.5, text = "DEAD"}, {time = 89.0, text = "DEAD"}, {time = 89.5, text = "DEAD"}, {time = 90.0, text = "DEAD"}, {time = 90.5, text = "OR"}, {time = 91.0, text = "OR"}, {time = 91.5, text = "OR"}, {time = 92.0, text = "LIVE!"}, {time = 93.0, text = ""},
-		{time = 95.0, text = "You can't do Anything"}, {time = 97.0, text = "so don't even try"}, {time = 99.0, text = "GET SOME HELP"}, {time = 100.0, text = "HELP"}, {time = 100.5, text = "HELP"}, {time = 101.0, text = "HELP"}, {time = 101.5, text = "HELP"}, {time = 102.0, text = ""},
+		{time = 32.0, text = "HUE HUE"}, {time = 32.5, text = "HEY"}, {time = 33.0, text = "YEAH!"}, {time = 33.8, text = ""},
+		{time = 37.0, text = "HA HA HA"}, {time = 38.6, text = "HO HO HO"}, {time = 39.6, text = ""},
+		{time = 77.9, text = "You can't do anything"}, {time = 79.0, text = "so don't even try"}, {time = 79.9, text = "GET SOME HELP"}, {time = 81.2, text = ""},
+		{time = 82.0, text = "DON'T DO WHAT SONIC DOES"}, {time = 85.0, text = "SONIC"}, {time = 86.0, text = ""},
+		{time = 87.0, text = "DEAD OR ALIVE"}, {time = 88.2, text = "IS MINE."},
+		{time = 90.0, text = "DEAD"}, {time = 90.6, text = "DEAD"}, {time = 91.2, text = "DEAD"}, {time = 91.8, text = "DEAD"},
+		{time = 92.4, text = "IS"}, {time = 92.8, text = "IS"}, {time = 93.2, text = "IS"}, {time = 93.6, text = "IS"}, {time = 94.0, text = ""},
+		{time = 95.0, text = "You can't do anything"}, {time = 97.0, text = "so don't even try"}, {time = 99.0, text = "GET SOME HELP"},
+		{time = 100.0, text = "HELP"}, {time = 100.5, text = "HELP"}, {time = 101.0, text = "HELP"}, {time = 101.5, text = "HELP"}, {time = 102.0, text = ""},
 		{time = 200.0, text = "HUE HUE"}, {time = 200.5, text = "HYE YEAH"}, {time = 201.5, text = "YEAH"}, {time = 203.0, text = ""},
 	},
 	["FEEL THE FURY"] = {
@@ -187,7 +193,8 @@ repeat task.wait(0.5) until (totalBaixadas + totalFalhas) >= #MUSICAS
 -- ============================================================
 local placaEstado = "off"
 local placaGroup, placaTweens, placaJaMostrada = nil, {}, false
-local sonicFeitos, knucklesFeitos, silverFeitos, amyFeitos = {}, {}, {}, {}
+local sonicFeitos, knucklesFeitos, silverFeitos, amyFeitos, metalFeitos = {}, {}, {}, {}, {}
+local LMS_MORTO, connLetras = false, nil
 local POS_AMY = UDim2.new(0.42, 0, 0.85, 0)
 local POS_EXE = UDim2.new(0.58, 0, 0.85, 0)
 local POS_VS  = UDim2.new(0.50, 0, 0.85, 0)
@@ -200,23 +207,43 @@ local painel = Instance.new("Frame")
 painel.Size = UDim2.new(0, 220, 0, 60); painel.Position = UDim2.new(0, 20, 0.85, 0)
 painel.BackgroundColor3 = Color3.fromRGB(15, 15, 25); painel.BackgroundTransparency = 0.15; painel.Visible = false
 painel.Parent = gui; Instance.new("UICorner", painel).CornerRadius = UDim.new(0, 10)
+local painelStroke = Instance.new("UIStroke", painel); painelStroke.Color = Color3.fromRGB(255, 150, 220); painelStroke.Thickness = 1.5; painelStroke.Transparency = 0.35
 
 local lblMusica = Instance.new("TextLabel")
-lblMusica.Size = UDim2.new(1, -20, 0, 24); lblMusica.Position = UDim2.new(0, 10, 0, 5)
+lblMusica.Size = UDim2.new(1, -54, 0, 24); lblMusica.Position = UDim2.new(0, 10, 0, 5)
 lblMusica.BackgroundTransparency = 1; lblMusica.TextColor3 = Color3.fromRGB(255, 150, 220)
 lblMusica.TextSize = 13; lblMusica.Font = Enum.Font.GothamBold; lblMusica.TextXAlignment = Enum.TextXAlignment.Left
 lblMusica.Parent = painel
 
 local lblPersonagem = Instance.new("TextLabel")
-lblPersonagem.Size = UDim2.new(1, -20, 0, 20); lblPersonagem.Position = UDim2.new(0, 10, 0, 28)
+lblPersonagem.Size = UDim2.new(1, -54, 0, 20); lblPersonagem.Position = UDim2.new(0, 10, 0, 28)
 lblPersonagem.BackgroundTransparency = 1; lblPersonagem.TextColor3 = Color3.fromRGB(200, 200, 220)
 lblPersonagem.TextSize = 11; lblPersonagem.Parent = painel
+
+-- botão de emergência DENTRO da notificação (só aparece junto com ela)
+local botaoLms = Instance.new("TextButton")
+botaoLms.Name = "BotaoEmergenciaLMS"
+botaoLms.Size = UDim2.new(0, 26, 0, 26); botaoLms.Position = UDim2.new(1, -32, 0, 6)
+botaoLms.BackgroundColor3 = Color3.fromRGB(60, 10, 16); botaoLms.BackgroundTransparency = 0.15
+botaoLms.AutoButtonColor = false; botaoLms.Text = "✖"
+botaoLms.TextColor3 = Color3.fromRGB(255, 120, 120); botaoLms.Font = Enum.Font.GothamBlack
+botaoLms.TextSize = 14; botaoLms.ZIndex = 17; botaoLms.Parent = painel
+Instance.new("UICorner", botaoLms).CornerRadius = UDim.new(0, 7)
+local botaoStroke = Instance.new("UIStroke", botaoLms); botaoStroke.Color = Color3.fromRGB(255, 90, 90); botaoStroke.Thickness = 1.2; botaoStroke.Transparency = 0.25
 
 local labelLetraContainer = Instance.new("Frame")
 labelLetraContainer.Size = UDim2.new(0.8, 0, 0.18, 0); labelLetraContainer.Position = UDim2.new(0.5, 0, 0.82, 0)
 labelLetraContainer.AnchorPoint = Vector2.new(0.5, 0.5); labelLetraContainer.BackgroundColor3 = Color3.fromRGB(0, 0, 0)
 labelLetraContainer.BackgroundTransparency = 1; labelLetraContainer.Visible = false; labelLetraContainer.ZIndex = 14
 labelLetraContainer.Parent = gui; Instance.new("UICorner", labelLetraContainer).CornerRadius = UDim.new(0, 15)
+
+local labelGlow = Instance.new("TextLabel")
+labelGlow.Size = UDim2.new(1, -20, 1, -20); labelGlow.Position = UDim2.new(0.5, 0, 0.5, 0)
+labelGlow.AnchorPoint = Vector2.new(0.5, 0.5); labelGlow.BackgroundTransparency = 1
+labelGlow.TextColor3 = Color3.fromRGB(255, 255, 255); labelGlow.TextStrokeTransparency = 0
+labelGlow.TextStrokeColor3 = Color3.fromRGB(255, 255, 255); labelGlow.Font = Enum.Font.GothamBlack
+labelGlow.TextScaled = true; labelGlow.Text = ""; labelGlow.TextTransparency = 1; labelGlow.ZIndex = 15
+labelGlow.Parent = labelLetraContainer
 
 local labelLetra = Instance.new("TextLabel")
 labelLetra.Size = UDim2.new(1, -20, 1, -20); labelLetra.Position = UDim2.new(0.5, 0, 0.5, 0)
@@ -228,22 +255,112 @@ labelLetra.Parent = labelLetraContainer
 
 local gradLetra = Instance.new("UIGradient"); gradLetra.Rotation = 90; gradLetra.Enabled = false; gradLetra.Parent = labelLetra
 
-local estiloLegendaAtual, legendaSemFundo = nil, false
+-- ============================================================
+-- 🎨 ESTILOS DE LETRA ÚNICOS POR PERSONAGEM
+-- ============================================================
+local tremerCamera -- definida mais abaixo, usada na entrada "slam"
+local grandeLabel, gradGrande -- criados logo abaixo do grandeFrame
+local ESTILOS_MUSICA = {
+	sonic = { font = Enum.Font.FredokaOne, size = 30, stroke = 0.25, semFundo = true, entrada = "dash",
+		grad = {Color3.fromRGB(150, 245, 255), Color3.fromRGB(255, 255, 255), Color3.fromRGB(0, 100, 255)}, strokeCor = Color3.fromRGB(0, 35, 90) },
+	amy = { font = Enum.Font.Fondamento, size = 27, stroke = 0.30, semFundo = true, entrada = "flutua",
+		grad = {Color3.fromRGB(255, 225, 240), Color3.fromRGB(255, 110, 190), Color3.fromRGB(190, 40, 120)}, strokeCor = Color3.fromRGB(80, 15, 55) },
+	eggman = { font = Enum.Font.Bangers, size = 33, stroke = 0.10, semFundo = true, entrada = "pop",
+		grad = {Color3.fromRGB(255, 240, 140), Color3.fromRGB(255, 160, 40), Color3.fromRGB(220, 40, 20)}, strokeCor = Color3.fromRGB(80, 20, 0) },
+	metal = { font = Enum.Font.SciFi, size = 30, stroke = 0.08, semFundo = true, entrada = "glitch",
+		grad = {Color3.fromRGB(235, 255, 255), Color3.fromRGB(0, 255, 255), Color3.fromRGB(0, 120, 255)}, strokeCor = Color3.fromRGB(0, 40, 60) },
+	knuckles = { font = Enum.Font.LuckiestGuy, size = 31, stroke = 0.08, semFundo = true, entrada = "slam",
+		grad = {Color3.fromRGB(255, 220, 180), Color3.fromRGB(255, 60, 50), Color3.fromRGB(150, 10, 10)}, strokeCor = Color3.fromRGB(60, 0, 0) },
+	tails = { font = Enum.Font.Cartoon, size = 32, stroke = 0.18, semFundo = true, entrada = "onda",
+		grad = {Color3.fromRGB(255, 248, 190), Color3.fromRGB(255, 190, 40), Color3.fromRGB(255, 120, 0)}, strokeCor = Color3.fromRGB(90, 40, 0) },
+	silver = { font = Enum.Font.Antique, size = 30, stroke = 0.26, semFundo = true, entrada = "levita",
+		grad = {Color3.fromRGB(255, 255, 255), Color3.fromRGB(205, 232, 255), Color3.fromRGB(140, 170, 230)}, strokeCor = Color3.fromRGB(30, 40, 70) },
+	padrao = { font = Enum.Font.GothamBlack, size = nil, stroke = 0, semFundo = false, entrada = "fade", grad = nil, strokeCor = nil },
+}
+
+local estiloLegendaAtual, legendaSemFundo, estiloAtualCfg = nil, false, nil
 local function aplicarEstiloLegenda(info)
 	local estilo = info.legendaEstilo or "padrao"
 	if estilo == estiloLegendaAtual then return end
 	estiloLegendaAtual = estilo
-	if estilo == "sonic" then
-		legendaSemFundo = true; labelLetra.TextScaled = false; labelLetra.TextSize = 30
-		labelLetra.Font = Enum.Font.FredokaOne; labelLetra.TextStrokeTransparency = 0.25
-		gradLetra.Color = ColorSequence.new({ColorSequenceKeypoint.new(0, Color3.fromRGB(150, 245, 255)), ColorSequenceKeypoint.new(0.45, Color3.fromRGB(255, 255, 255)), ColorSequenceKeypoint.new(1, Color3.fromRGB(0, 100, 255))})
-		gradLetra.Enabled = true
-	elseif estilo == "amy" then
-		legendaSemFundo = true; labelLetra.TextScaled = false; labelLetra.TextSize = 26
-		labelLetra.Font = Enum.Font.Fondamento; labelLetra.TextStrokeTransparency = 0.35; gradLetra.Enabled = false
+	local cfg = ESTILOS_MUSICA[estilo] or ESTILOS_MUSICA.padrao
+	estiloAtualCfg = cfg
+	legendaSemFundo = cfg.semFundo
+	labelLetra.Font = cfg.font; labelGlow.Font = cfg.font
+	if cfg.size then
+		labelLetra.TextScaled = false; labelLetra.TextSize = cfg.size
+		labelGlow.TextScaled = false; labelGlow.TextSize = cfg.size
 	else
-		legendaSemFundo = false; labelLetra.TextScaled = true; labelLetra.Font = Enum.Font.GothamBlack
-		labelLetra.TextStrokeTransparency = 0; gradLetra.Enabled = false
+		labelLetra.TextScaled = true; labelGlow.TextScaled = true
+	end
+	labelLetra.TextStrokeTransparency = cfg.stroke
+	if cfg.strokeCor then labelLetra.TextStrokeColor3 = cfg.strokeCor end
+	local acento = cfg.grad and cfg.grad[2] or info.cor
+	labelGlow.TextColor3 = acento; labelGlow.TextStrokeColor3 = acento
+	gradLetra.Enabled = cfg.grad ~= nil
+	if cfg.grad then
+		gradLetra.Color = ColorSequence.new({
+			ColorSequenceKeypoint.new(0, cfg.grad[1]),
+			ColorSequenceKeypoint.new(0.5, cfg.grad[2]),
+			ColorSequenceKeypoint.new(1, cfg.grad[3]),
+		})
+		gradGrande.Color = gradLetra.Color
+		grandeLabel.Font = cfg.font
+		grandeLabel.TextStrokeTransparency = cfg.stroke
+		if cfg.strokeCor then grandeLabel.TextStrokeColor3 = cfg.strokeCor end
+	else
+		gradGrande.Color = ColorSequence.new(Color3.fromRGB(255, 255, 255))
+	end
+end
+
+-- entrada de letra única por personagem
+local letraAnimToken = 0
+local function entradaDeLetra(texto)
+	letraAnimToken = letraAnimToken + 1
+	local tk = letraAnimToken
+	local cfg = estiloAtualCfg or ESTILOS_MUSICA.padrao
+	local basePos = UDim2.new(0.5, 0, 0.5, 0)
+	local baseSize = UDim2.new(1, -20, 1, -20)
+	labelLetra.Position = basePos; labelLetra.Rotation = 0; labelLetra.Size = baseSize
+	local estilo = cfg.entrada or "fade"
+	if estilo == "dash" then
+		labelLetra.Position = UDim2.new(0.5, -60, 0.5, 0); labelLetra.TextTransparency = 0.85
+		TweenService:Create(labelLetra, TweenInfo.new(0.28, Enum.EasingStyle.Quint, Enum.EasingDirection.Out), {Position = basePos, TextTransparency = 0}):Play()
+	elseif estilo == "flutua" then
+		labelLetra.Position = UDim2.new(0.5, 0, 0.5, 14); labelLetra.TextTransparency = 0.9
+		TweenService:Create(labelLetra, TweenInfo.new(0.4, Enum.EasingStyle.Sine, Enum.EasingDirection.Out), {Position = basePos, TextTransparency = 0}):Play()
+	elseif estilo == "pop" then
+		labelLetra.Size = UDim2.new(0.8, -20, 0.8, -20); labelLetra.TextTransparency = 0.7; labelLetra.Rotation = math.random(-4, 4)
+		TweenService:Create(labelLetra, TweenInfo.new(0.3, Enum.EasingStyle.Back, Enum.EasingDirection.Out), {Size = baseSize, TextTransparency = 0, Rotation = 0}):Play()
+	elseif estilo == "glitch" then
+		labelLetra.TextTransparency = 0.4
+		task.spawn(function()
+			for _ = 1, 4 do
+				if letraAnimToken ~= tk then return end
+				labelLetra.Position = UDim2.new(0.5, math.random(-6, 6), 0.5, math.random(-3, 3))
+				labelLetra.TextTransparency = math.random(0, 45) / 100
+				task.wait(0.05)
+			end
+			if letraAnimToken == tk then TweenService:Create(labelLetra, TweenInfo.new(0.12), {Position = basePos, TextTransparency = 0}):Play() end
+		end)
+	elseif estilo == "slam" then
+		labelLetra.Position = UDim2.new(0.5, 0, 0.5, -34); labelLetra.TextTransparency = 1; labelLetra.Rotation = -3
+		TweenService:Create(labelLetra, TweenInfo.new(0.32, Enum.EasingStyle.Back, Enum.EasingDirection.Out), {Position = basePos, TextTransparency = 0, Rotation = 0}):Play()
+		task.spawn(function() task.wait(0.05); if letraAnimToken == tk then tremerCamera(0.35, 0.18) end end)
+	elseif estilo == "onda" then
+		labelLetra.Position = UDim2.new(0.5, 0, 0.5, 18); labelLetra.Rotation = math.random(-2, 2); labelLetra.TextTransparency = 0.8
+		TweenService:Create(labelLetra, TweenInfo.new(0.38, Enum.EasingStyle.Sine, Enum.EasingDirection.Out), {Position = basePos, Rotation = 0, TextTransparency = 0}):Play()
+	elseif estilo == "levita" then
+		labelLetra.Position = UDim2.new(0.5, 0, 0.5, 10); labelLetra.TextTransparency = 1
+		TweenService:Create(labelLetra, TweenInfo.new(0.55, Enum.EasingStyle.Sine, Enum.EasingDirection.Out), {Position = basePos, TextTransparency = 0}):Play()
+		task.spawn(function()
+			task.wait(0.55)
+			if letraAnimToken ~= tk then return end
+			TweenService:Create(labelLetra, TweenInfo.new(1.1, Enum.EasingStyle.Sine, Enum.EasingDirection.InOut), {Position = UDim2.new(0.5, 0, 0.5, -3)}):Play()
+		end)
+	else
+		labelLetra.TextTransparency = 0.55
+		TweenService:Create(labelLetra, TweenInfo.new(0.30, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {TextTransparency = 0}):Play()
 	end
 end
 
@@ -252,12 +369,12 @@ grandeFrame.Size = UDim2.new(0.92, 0, 0.28, 0); grandeFrame.Position = UDim2.new
 grandeFrame.AnchorPoint = Vector2.new(0.5, 0.5); grandeFrame.BackgroundTransparency = 1
 grandeFrame.Visible = false; grandeFrame.ZIndex = 40; grandeFrame.Parent = gui
 local grandeScale = Instance.new("UIScale"); grandeScale.Scale = 1; grandeScale.Parent = grandeFrame
-local grandeLabel = Instance.new("TextLabel")
+grandeLabel = Instance.new("TextLabel")
 grandeLabel.Size = UDim2.new(1, 0, 1, 0); grandeLabel.BackgroundTransparency = 1; grandeLabel.Text = ""
 grandeLabel.TextColor3 = Color3.fromRGB(255, 255, 255); grandeLabel.TextStrokeTransparency = 0
 grandeLabel.TextStrokeColor3 = Color3.fromRGB(0, 30, 80); grandeLabel.Font = Enum.Font.FredokaOne
 grandeLabel.TextScaled = true; grandeLabel.TextTransparency = 1; grandeLabel.ZIndex = 41; grandeLabel.Parent = grandeFrame
-local gradGrande = Instance.new("UIGradient")
+gradGrande = Instance.new("UIGradient")
 gradGrande.Rotation = 90
 gradGrande.Color = ColorSequence.new({ColorSequenceKeypoint.new(0, Color3.fromRGB(170, 250, 255)), ColorSequenceKeypoint.new(0.5, Color3.fromRGB(255, 255, 255)), ColorSequenceKeypoint.new(1, Color3.fromRGB(0, 110, 255))})
 gradGrande.Parent = grandeLabel
@@ -422,14 +539,52 @@ local function esconderPlacaInstant(force)
 end
 
 local musicaAtual = nil
+local limparMetal
 local function tocarMusica(nome)
-	for _, m in ipairs(musicasBaixadas) do m.som:Stop() end; muteGameSounds(); esconderPlacaInstant(true); placaJaMostrada = false; sonicFeitos = {}; knucklesFeitos = {}; silverFeitos = {}; amyFeitos = {}
-	for _, m in ipairs(musicasBaixadas) do if m.info.nome == nome then m.som:Play(); musicaAtual = m; return end end
+	for _, m in ipairs(musicasBaixadas) do m.som:Stop() end; muteGameSounds(); esconderPlacaInstant(true); placaJaMostrada = false; sonicFeitos = {}; knucklesFeitos = {}; silverFeitos = {}; amyFeitos = {}; metalFeitos = {}; limparMetal()
+	for _, m in ipairs(musicasBaixadas) do
+		if m.info.nome == nome then
+			m.som:Play(); musicaAtual = m
+			pcall(function()
+				lblMusica.TextColor3 = m.info.cor
+				lblPersonagem.TextColor3 = m.info.cor:Lerp(Color3.fromRGB(255, 255, 255), 0.45)
+				painelStroke.Color = m.info.cor
+			end)
+			return
+		end
+	end
 end
 
 local function pararTodas()
 	for _, m in ipairs(musicasBaixadas) do m.som:Stop() end; musicaAtual = nil; restoreGameSounds(); esconderPlacaInstant(false)
 end
+
+-- ============================================================
+-- 🚨 BOTÃO DE EMERGÊNCIA (desliga a LMS inteira se bugar)
+-- ============================================================
+local function matarLms()
+	if LMS_MORTO then return end
+	LMS_MORTO = true
+	pcall(pararTodas)
+	pcall(function() RunService:UnbindFromRenderStep("SonicShake") end)
+	pcall(function() esconderPlacaInstant(true) end)
+	pcall(function() if connLetras then connLetras:Disconnect() end end)
+	task.delay(0.1, function() pcall(function() gui:Destroy() end) end)
+	print("[LMS] ⛔ sistema desligado pelo botão de emergência (som do jogo restaurado)")
+end
+
+botaoLms.MouseEnter:Connect(function()
+	TweenService:Create(botaoLms, TweenInfo.new(0.15), {BackgroundTransparency = 0, BackgroundColor3 = Color3.fromRGB(120, 20, 30)}):Play()
+end)
+botaoLms.MouseLeave:Connect(function()
+	TweenService:Create(botaoLms, TweenInfo.new(0.2), {BackgroundTransparency = 0.15, BackgroundColor3 = Color3.fromRGB(60, 10, 16)}):Play()
+end)
+botaoLms.MouseButton1Click:Connect(function()
+	local sc = Instance.new("UIScale", botaoLms)
+	sc.Scale = 0.8; TweenService:Create(sc, TweenInfo.new(0.12, Enum.EasingStyle.Back, Enum.EasingDirection.Out), {Scale = 1}):Play()
+	botaoLms.Text = "✓"
+	matarLms()
+end)
 
 -- ============================================================
 -- 🎯 STUN REAL & CONSOLE
@@ -477,7 +632,7 @@ instalarCapturaConsole()
 local ultimoTempoEfeito, letrasEspeciais, textoEspecialAtivo = -1, {}, false
 local furyAnterior, tailsImageAtiva, knucklesImageAtiva, legendaVisivel, ultimaLetra, cortinaTween, cortinaKnucklesTween = false, false, false, false, "", nil, nil
 
-local function tremerCamera(forca, dur)
+function tremerCamera(forca, dur)
 	task.spawn(function()
 		local nome = "SonicShake"; pcall(function() RunService:UnbindFromRenderStep(nome) end); local t0 = tick()
 		RunService:BindToRenderStep(nome, Enum.RenderPriority.Camera.Value + 1, function()
@@ -495,7 +650,7 @@ local function linhasVelocidade(qtd, cor, dur)
 		for i = 1, qtd do
 			local ang = math.rad((i/qtd)*360 + math.random(-8,8)); local f = Instance.new("Frame")
 			f.AnchorPoint = Vector2.new(0.5, 0.5); f.Size = UDim2.new(0, math.random(90, 240), 0, math.random(2, 5))
-			f.BackgroundColor3 = cor; f.BorderSizePixel = 0; f.Rotation = math.deg(ang); f.ZIndex = 35; f.Parent = gui
+			f.BackgroundColor3 = cor:Lerp(Color3.fromRGB(255, 255, 255), math.random() * 0.45); f.BorderSizePixel = 0; f.Rotation = math.deg(ang); f.ZIndex = 35; f.Parent = gui
 			f.Position = UDim2.new(0.5 + math.cos(ang)*0.10, 0, 0.5 + math.sin(ang)*0.06, 0)
 			TweenService:Create(f, TweenInfo.new(dur, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {Position = UDim2.new(0.5 + math.cos(ang)*0.85, 0, 0.5 + math.sin(ang)*0.55, 0), BackgroundTransparency = 1}):Play()
 			task.delay(dur + 0.1, function() if f then f:Destroy() end end)
@@ -508,27 +663,34 @@ local function aneisSonic(qtd, cor, dur)
 		for i = 1, (qtd or 6) do
 			local f = Instance.new("Frame"); f.AnchorPoint = Vector2.new(0.5, 0.5); f.Position = UDim2.new(0.5, 0, 0.5, 0)
 			f.Size = UDim2.new(0, 24, 0, 24); f.BackgroundTransparency = 1; f.ZIndex = 36; f.Parent = gui
-			Instance.new("UICorner", f).CornerRadius = UDim.new(1, 0); local st = Instance.new("UIStroke", f); st.Color = cor or OURO; st.Thickness = 5
+			Instance.new("UICorner", f).CornerRadius = UDim.new(1, 0)
+			local st = Instance.new("UIStroke", f); st.Color = cor or OURO; st.Thickness = 5
+			local st2 = Instance.new("UIStroke", f); st2.Color = (cor or OURO):Lerp(Color3.fromRGB(255, 255, 255), 0.65); st2.Thickness = 1.5; st2.Transparency = 0.25
 			local alvo = math.random(320, 760)
 			TweenService:Create(f, TweenInfo.new(dur or 0.9, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {Size = UDim2.new(0, alvo, 0, alvo)}):Play()
 			TweenService:Create(st, TweenInfo.new(dur or 0.9, Enum.EasingStyle.Quad, Enum.EasingDirection.In), {Transparency = 1}):Play()
+			TweenService:Create(st2, TweenInfo.new((dur or 0.9) * 0.8, Enum.EasingStyle.Quad, Enum.EasingDirection.In), {Transparency = 1}):Play()
 			task.delay((dur or 0.9) + 0.15, function() if f then f:Destroy() end end); task.wait(0.07)
 		end
 	end)
 end
 
--- ✅ RAIO RESTAURADO
+-- ✅ RAIO RESTAURADO (com glow duplo)
 local function raio(cor, dur)
 	task.spawn(function()
-		local x = math.random(12, 88)/100; local segs = {}
+		local x = math.random(12, 88)/100; local segs, glows = {}, {}
 		for i = 1, 9 do
 			local f = Instance.new("Frame"); f.AnchorPoint = Vector2.new(0.5, 0.5)
 			f.Size = UDim2.new(0, math.random(3,6), 0, math.random(70, 130)); f.BackgroundColor3 = cor; f.BorderSizePixel = 0; f.Rotation = math.random(-38, 38)
 			f.Position = UDim2.new(x, 0, (i-0.5)/9, 0); f.ZIndex = 37; f.Parent = gui
-			x = math.clamp(x + math.random(-5,5)/100, 0.08, 0.92); table.insert(segs, f)
+			local g = Instance.new("Frame"); g.AnchorPoint = Vector2.new(0.5, 0.5)
+			g.Size = UDim2.new(0, f.Size.X.Offset * 4, 0, f.Size.Y.Offset); g.BackgroundColor3 = cor:Lerp(Color3.fromRGB(255,255,255), 0.55); g.BackgroundTransparency = 0.72
+			g.BorderSizePixel = 0; g.Rotation = f.Rotation; g.Position = f.Position; g.ZIndex = 36; g.Parent = gui
+			x = math.clamp(x + math.random(-5,5)/100, 0.08, 0.92); table.insert(segs, f); table.insert(glows, g)
 		end
 		task.wait(dur or 0.16); for _, f in ipairs(segs) do TweenService:Create(f, TweenInfo.new(0.12), {BackgroundTransparency = 1}):Play() end
-		task.delay(0.2, function() for _, f in ipairs(segs) do if f then f:Destroy() end end end)
+		for _, g in ipairs(glows) do TweenService:Create(g, TweenInfo.new(0.15), {BackgroundTransparency = 1}):Play() end
+		task.delay(0.2, function() for _, f in ipairs(segs) do if f then f:Destroy() end end; for _, g in ipairs(glows) do if g then g:Destroy() end end end)
 	end)
 end
 
@@ -540,7 +702,10 @@ local function barrasEQ(dur, cor)
 		local N, barras = 34, {}
 		for i = 1, N do
 			local b = Instance.new("Frame"); b.AnchorPoint = Vector2.new(0.5, 1); b.Size = UDim2.new(0, 9, 0.1, 0); b.Position = UDim2.new((i-0.5)/N, 0, 1, 0)
-			b.BackgroundColor3 = cor; b.BorderSizePixel = 0; b.Parent = holder; Instance.new("UICorner", b).CornerRadius = UDim.new(0, 3)
+			b.BackgroundColor3 = (i % 2 == 0) and cor or cor:Lerp(Color3.fromRGB(255, 255, 255), 0.4); b.BorderSizePixel = 0; b.Parent = holder; Instance.new("UICorner", b).CornerRadius = UDim.new(0, 3)
+			local brilho = Instance.new("Frame"); brilho.AnchorPoint = Vector2.new(0.5, 1); brilho.Size = UDim2.new(1, 0, 0, 3); brilho.Position = UDim2.new(0.5, 0, 0, 0)
+			brilho.BackgroundColor3 = Color3.fromRGB(255, 255, 255); brilho.BackgroundTransparency = 0.35; brilho.BorderSizePixel = 0; brilho.Parent = b
+			Instance.new("UICorner", brilho).CornerRadius = UDim.new(1, 0)
 			barras[i] = {f = b, alvo = 0.3, atual = 0.1}
 		end
 		local t0, conn = tick(), nil
@@ -576,9 +741,10 @@ local function brasas(qtd, cor, dur)
 	task.spawn(function()
 		for i = 1, qtd do
 			local f = Instance.new("Frame"); local tam = math.random(5, 14); f.Size = UDim2.new(0, tam, 0, tam)
-			f.AnchorPoint = Vector2.new(0.5, 0.5); f.BackgroundColor3 = cor; f.BorderSizePixel = 0; f.ZIndex = 34; f.Parent = gui
+			f.AnchorPoint = Vector2.new(0.5, 0.5); f.BackgroundColor3 = cor:Lerp(Color3.fromRGB(255, 240, 200), math.random() * 0.6); f.BorderSizePixel = 0; f.ZIndex = 34; f.Parent = gui
 			Instance.new("UICorner", f).CornerRadius = UDim.new(1, 0); local x = math.random(2, 98)/100; f.Position = UDim2.new(x, 0, 1.05, 0)
-			TweenService:Create(f, TweenInfo.new(dur, Enum.EasingStyle.Sine, Enum.EasingDirection.Out), {Position = UDim2.new(x + math.random(-12,12)/100, 0, math.random(-10, 45)/100, 0), BackgroundTransparency = 1}):Play()
+			local alvoT = math.random(-10, 45)/100
+			TweenService:Create(f, TweenInfo.new(dur, Enum.EasingStyle.Sine, Enum.EasingDirection.Out), {Position = UDim2.new(x + math.random(-12,12)/100, 0, alvoT, 0), BackgroundTransparency = 1, Size = UDim2.new(0, tam * 0.4, 0, tam * 0.4)}):Play()
 			task.delay(dur + 0.1, function() if f then f:Destroy() end end); task.wait(0.02)
 		end
 	end)
@@ -626,13 +792,22 @@ local function correntes(cor, quebrarEm)
 			local f = Instance.new("Frame"); f.AnchorPoint = Vector2.new(0.5, 0.5); f.Size = UDim2.new(0, 52, 0, 32); f.BackgroundTransparency = 1
 			f.Position = UDim2.new(0.12 + (i-1)*(0.76/(N-1)), 0, 0.46, 0); f.Rotation = (i % 2 == 0) and 90 or 0; f.ZIndex = 36; f.Parent = gui
 			Instance.new("UICorner", f).CornerRadius = UDim.new(1, 0); local st = Instance.new("UIStroke", f); st.Color = cor; st.Thickness = 6; st.Transparency = 1
-			TweenService:Create(st, TweenInfo.new(0.3), {Transparency = 0}):Play(); elos[i] = {f = f, st = st}
+			local st2 = Instance.new("UIStroke", f); st2.Color = cor:Lerp(Color3.fromRGB(255,255,255), 0.6); st2.Thickness = 1.5; st2.Transparency = 1
+			TweenService:Create(st, TweenInfo.new(0.3), {Transparency = 0}):Play(); TweenService:Create(st2, TweenInfo.new(0.3), {Transparency = 0.2}):Play(); elos[i] = {f = f, st = st, st2 = st2}
 		end
+		task.spawn(function()
+			local t0 = tick()
+			while tick() - t0 < (quebrarEm or 3) do
+				for _, e in ipairs(elos) do if e.st then e.st.Transparency = 0.05 + math.random() * 0.3 end end
+				task.wait(0.09)
+			end
+		end)
 		task.wait(quebrarEm or 3); flashTela(0.2, Color3.fromRGB(255, 255, 255)); tremerCamera(1.2, 0.4); linhasVelocidade(26, Color3.fromRGB(220, 220, 235), 0.5)
 		for i, e in ipairs(elos) do
 			local dir = (i <= N/2) and -1 or 1
 			TweenService:Create(e.f, TweenInfo.new(0.9, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {Position = UDim2.new(e.f.Position.X.Scale + dir*math.random(25,70)/100, 0, 0.46 + math.random(-45,45)/100, 0), Rotation = e.f.Rotation + math.random(-400, 400)}):Play()
 			TweenService:Create(e.st, TweenInfo.new(0.9), {Transparency = 1}):Play()
+			if e.st2 then TweenService:Create(e.st2, TweenInfo.new(0.9), {Transparency = 1}):Play() end
 		end
 		task.delay(1.0, function() for _, e in ipairs(elos) do if e.f then e.f:Destroy() end end end)
 	end)
@@ -657,32 +832,808 @@ local function glitchLegenda(dur)
 	end)
 end
 
+-- ============================================================
+-- ✨ EFEITOS NOVOS (pulso, estilhaços, scanlines, taunt)
+-- ============================================================
+local function pulsoRadial(cor, dur, forca)
+	task.spawn(function()
+		for i = 1, 3 do
+			local f = Instance.new("Frame"); f.AnchorPoint = Vector2.new(0.5, 0.5); f.Position = UDim2.new(0.5, 0, 0.5, 0)
+			f.Size = UDim2.new(0, 40, 0, 40); f.BackgroundTransparency = 1; f.ZIndex = 33; f.Parent = gui
+			Instance.new("UICorner", f).CornerRadius = UDim.new(1, 0)
+			local st = Instance.new("UIStroke", f); st.Color = cor; st.Thickness = 4; st.Transparency = 1 - (forca or 0.5)
+			TweenService:Create(f, TweenInfo.new(dur or 0.9, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {Size = UDim2.new(0, 820, 0, 820)}):Play()
+			TweenService:Create(st, TweenInfo.new(dur or 0.9, Enum.EasingStyle.Quad, Enum.EasingDirection.In), {Transparency = 1, Thickness = 1}):Play()
+			task.delay((dur or 0.9) + 0.1, function() if f then f:Destroy() end end)
+			task.wait(0.12)
+		end
+	end)
+end
+
+local function estilhacos(cor, qtd)
+	task.spawn(function()
+		for _ = 1, (qtd or 10) do
+			local s = Instance.new("Frame"); s.AnchorPoint = Vector2.new(0.5, 0.5); s.Position = UDim2.new(0.5, 0, 0.5, 0)
+			local sz = math.random(6, 16); s.Size = UDim2.new(0, sz, 0, math.max(2, sz * 0.4)); s.BackgroundColor3 = cor
+			s.BackgroundTransparency = math.random(0, 25) / 100; s.BorderSizePixel = 0
+			s.Rotation = math.random(0, 360); s.ZIndex = 37; s.Parent = gui
+			local ang = math.random(0, 360); local dist = math.random(35, 60) / 100
+			TweenService:Create(s, TweenInfo.new(math.random(4, 8) / 10, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {
+				Position = UDim2.new(0.5 + math.cos(math.rad(ang)) * dist, 0, 0.5 + math.sin(math.rad(ang)) * dist * 0.6, 0),
+				Rotation = s.Rotation + math.random(-320, 320), BackgroundTransparency = 1
+			}):Play()
+			task.delay(0.9, function() if s then s:Destroy() end end)
+		end
+	end)
+end
+
+local function scanlines(dur, cor, forca)
+	task.spawn(function()
+		local holder = Instance.new("Frame"); holder.Size = UDim2.new(1, 0, 1.06, 0); holder.BackgroundTransparency = 1; holder.ZIndex = 30; holder.Parent = gui
+		local linhas = {}
+		for i = 1, 26 do
+			local l = Instance.new("Frame"); l.Size = UDim2.new(1, 0, 0, 1); l.Position = UDim2.new(0, 0, (i - 1) / 26, 0)
+			l.BackgroundColor3 = cor; l.BackgroundTransparency = 1 - (forca or 0.22); l.BorderSizePixel = 0; l.Parent = holder
+			linhas[i] = l
+		end
+		local t0 = tick()
+		while tick() - t0 < (dur or 1) do
+			holder.Position = UDim2.new(0, 0, -0.06 + ((tick() * 0.25) % 0.06), 0)
+			task.wait(0.05)
+		end
+		for _, l in ipairs(linhas) do TweenService:Create(l, TweenInfo.new(0.3), {BackgroundTransparency = 1}):Play() end
+		task.delay(0.4, function() if holder then holder:Destroy() end end)
+	end)
+end
+
+local function textoFantasma(txt, cor, dur)
+	task.spawn(function()
+		local l = Instance.new("TextLabel"); l.Size = UDim2.new(0.7, 0, 0.2, 0); l.Position = UDim2.new(0.5, -40, 0.34, 0)
+		l.AnchorPoint = Vector2.new(0.5, 0.5); l.BackgroundTransparency = 1; l.Text = txt; l.TextColor3 = cor
+		l.Font = Enum.Font.Bangers; l.TextSize = 58; l.TextStrokeTransparency = 0.15; l.TextStrokeColor3 = Color3.fromRGB(20, 5, 0)
+		l.TextTransparency = 1; l.Rotation = -6; l.ZIndex = 47; l.Parent = gui
+		TweenService:Create(l, TweenInfo.new(0.25, Enum.EasingStyle.Back, Enum.EasingDirection.Out), {TextTransparency = 0, Position = UDim2.new(0.5, 0, 0.34, 0), Rotation = 0}):Play()
+		tremerCamera(0.4, 0.2)
+		task.delay(dur or 1.4, function()
+			if not l then return end
+			TweenService:Create(l, TweenInfo.new(0.4), {TextTransparency = 1, Position = UDim2.new(0.5, 40, 0.30, 0)}):Play()
+			task.wait(0.45); if l then l:Destroy() end
+		end)
+	end)
+end
+
 -- ✅ DISPARAR EFEITO METAL RESTAURADO
 local function dispararEfeitoMetal(segInt, tempoExato)
-	if segInt == 39 then local img = Instance.new("ImageLabel"); img.Size = UDim2.new(0, 600, 0, 600); img.AnchorPoint = Vector2.new(0.5, 0.5); img.Position = UDim2.new(0.5, 0, 0.5, 0); img.BackgroundTransparency = 1; img.Image = ID_IMG_METAL; img.ScaleType = Enum.ScaleType.Fit; img.ZIndex = 5; img.Parent = gui; task.delay(0.8, function() if img then img:Destroy() end end) end
-	if segInt == 86 then local img = Instance.new("ImageLabel"); img.Size = UDim2.new(0, 500, 0, 500); img.AnchorPoint = Vector2.new(0.5, 0.5); img.Position = UDim2.new(0.5, 0, 0.5, 0); img.BackgroundTransparency = 1; img.Image = ID_IMG_SONIC; img.ScaleType = Enum.ScaleType.Fit; img.ZIndex = 1; img.Parent = gui; task.delay(1.0, function() if img then img:Destroy() end end) end
-	if segInt == 87 then local img = Instance.new("ImageLabel"); img.Size = UDim2.new(1, 0, 1, 0); img.BackgroundTransparency = 1; img.Image = ID_IMG_DEAD; img.ScaleType = Enum.ScaleType.Stretch; img.ZIndex = 10; img.Parent = gui; task.delay(1.0, function() if img then img:Destroy() end end) end
-	if segInt >= 88 and segInt < 92 then
-		local texto = (tempoExato % 0.5 < 0.25) and "DEAD" or "OR"; local cor = (texto == "DEAD") and Color3.fromRGB(255, 50, 50) or Color3.fromRGB(0, 255, 255)
-		local lbl = Instance.new("TextLabel"); lbl.Size = UDim2.new(0, 150, 0, 50); lbl.AnchorPoint = Vector2.new(0.5, 0.5); lbl.Position = UDim2.new(math.random(10, 90)/100, 0, math.random(10, 90)/100, 0)
-		lbl.BackgroundTransparency = 1; lbl.Text = texto; lbl.TextColor3 = cor; lbl.TextStrokeTransparency = 0; lbl.Font = Enum.Font.GothamBlack; lbl.TextSize = 40; lbl.ZIndex = 20; lbl.Parent = gui
-		task.delay(0.3, function() if lbl then lbl:Destroy() end end)
+	if segInt == 85 then
+		local img = Instance.new("ImageLabel"); img.Size = UDim2.new(0, 500, 0, 500); img.AnchorPoint = Vector2.new(0.5, 0.5); img.Position = UDim2.new(0.5, 0, 0.5, 0); img.BackgroundTransparency = 1; img.Image = ID_IMG_SONIC; img.ScaleType = Enum.ScaleType.Fit; img.ZIndex = 20; img.Parent = gui
+		img.ImageTransparency = 1; TweenService:Create(img, TweenInfo.new(0.15), {ImageTransparency = 0.1}):Play(); flashTela(0.1, CIANO)
+		task.delay(0.75, function() if img then TweenService:Create(img, TweenInfo.new(0.25), {ImageTransparency = 1}):Play(); task.wait(0.3); img:Destroy() end end)
+	elseif segInt == 87 then
+		task.spawn(function()
+			local fundo = Instance.new("Frame"); fundo.Size = UDim2.new(1, 0, 1, 0); fundo.BackgroundColor3 = Color3.fromRGB(18, 0, 4)
+			fundo.BackgroundTransparency = 1; fundo.BorderSizePixel = 0; fundo.ZIndex = 22; fundo.Parent = gui
+			local img = Instance.new("ImageLabel"); img.Size = UDim2.new(1, 0, 1, 0); img.BackgroundTransparency = 1; img.Image = ID_IMG_DEAD; img.ScaleType = Enum.ScaleType.Stretch; img.ZIndex = 23; img.ImageTransparency = 1; img.Parent = gui
+			local txt = Instance.new("TextLabel"); txt.Size = UDim2.new(1, 0, 0, 70); txt.Position = UDim2.new(0.5, 0, 0.5, 0); txt.AnchorPoint = Vector2.new(0.5, 0.5)
+			txt.BackgroundTransparency = 1; txt.Text = "DEAD OR ALIVE"; txt.Font = Enum.Font.Bangers; txt.TextSize = 64
+			txt.TextColor3 = Color3.fromRGB(255, 60, 60); txt.TextStrokeTransparency = 0; txt.TextStrokeColor3 = Color3.fromRGB(60, 0, 0)
+			txt.ZIndex = 24; txt.TextTransparency = 1; txt.Parent = gui
+			TweenService:Create(fundo, TweenInfo.new(0.12), {BackgroundTransparency = 0.05}):Play()
+			TweenService:Create(img, TweenInfo.new(0.12), {ImageTransparency = 0.1}):Play()
+			TweenService:Create(txt, TweenInfo.new(0.12), {TextTransparency = 0}):Play()
+			flashTela(0.22, VERMELHO); tremerCamera(1.4, 0.5)
+			for k = 1, 3 do
+				task.wait(0.12); txt.Position = UDim2.new(0.5 + math.random(-6, 6) / 100, 0, 0.5, 0)
+				txt.TextColor3 = (k % 2 == 0) and Color3.fromRGB(255, 60, 60) or Color3.fromRGB(0, 255, 255)
+			end
+			task.wait(0.9)
+			TweenService:Create(fundo, TweenInfo.new(0.5), {BackgroundTransparency = 1}):Play()
+			TweenService:Create(img, TweenInfo.new(0.5), {ImageTransparency = 1}):Play()
+			TweenService:Create(txt, TweenInfo.new(0.5), {TextTransparency = 1}):Play()
+			task.wait(0.55); fundo:Destroy(); img:Destroy(); txt:Destroy()
+		end)
+	elseif segInt >= 90 and segInt <= 94 then
+		task.spawn(function()
+			for k = 1, 5 do
+				local texto = ((k + segInt) % 2 == 0) and "DEAD" or "IS"
+				local cor = (texto == "DEAD") and Color3.fromRGB(255, 50, 50) or Color3.fromRGB(0, 255, 255)
+				local lbl = Instance.new("TextLabel"); lbl.Size = UDim2.new(0, 170, 0, 60); lbl.AnchorPoint = Vector2.new(0.5, 0.5); lbl.Position = UDim2.new(math.random(10, 90)/100, 0, math.random(10, 90)/100, 0)
+				lbl.BackgroundTransparency = 1; lbl.Text = texto; lbl.TextColor3 = cor; lbl.TextStrokeTransparency = 0; lbl.TextStrokeColor3 = Color3.fromRGB(0, 20, 40); lbl.Font = Enum.Font.SciFi; lbl.TextSize = 44; lbl.ZIndex = 24; lbl.Rotation = math.random(-12, 12); lbl.TextTransparency = 1; lbl.Parent = gui
+				TweenService:Create(lbl, TweenInfo.new(0.08), {TextTransparency = 0}):Play()
+				task.delay(0.35, function() if lbl then lbl:Destroy() end end)
+				task.wait(0.17)
+			end
+		end)
 	end
 end
 
--- ✅ ANIMAR ROBOS CANTOS RESTAURADO
+-- ============================================================
+-- 🔩 SHOW DO METAL SONIC (timeline do usuário)
+-- ============================================================
+local palcoMetalAtivo, palcoMetalGroup = false, nil
+local chamasMetalAtivas = false
+local cinemaMetalTop, cinemaMetalBottom = nil, nil
+
+function limparMetal()
+	palcoMetalAtivo = false; chamasMetalAtivas = false
+	if palcoMetalGroup then palcoMetalGroup:Destroy(); palcoMetalGroup = nil end
+	if cinemaMetalTop then cinemaMetalTop:Destroy(); cinemaMetalTop = nil end
+	if cinemaMetalBottom then cinemaMetalBottom:Destroy(); cinemaMetalBottom = nil end
+end
+
+local function pararPalcoMetal(imediato)
+	palcoMetalAtivo = false
+	local g = palcoMetalGroup; palcoMetalGroup = nil
+	if not g then return end
+	if imediato then g:Destroy() else
+		TweenService:Create(g, TweenInfo.new(0.7), {GroupTransparency = 1}):Play()
+		task.delay(0.8, function() if g then g:Destroy() end end)
+	end
+end
+
+local function iniciarPalcoMetal()
+	if palcoMetalAtivo then return end
+	palcoMetalAtivo = true
+	local grupo = Instance.new("CanvasGroup"); grupo.Name = "PalcoMetal"; grupo.Size = UDim2.new(1, 0, 1, 0)
+	grupo.BackgroundTransparency = 1; grupo.GroupTransparency = 1; grupo.ZIndex = 3; grupo.Parent = gui
+	palcoMetalGroup = grupo
+	TweenService:Create(grupo, TweenInfo.new(0.6), {GroupTransparency = 0}):Play()
+	local fundo = Instance.new("Frame"); fundo.Size = UDim2.new(1, 0, 1, 0); fundo.BackgroundColor3 = Color3.fromRGB(6, 3, 10)
+	fundo.BackgroundTransparency = 0.55; fundo.BorderSizePixel = 0; fundo.ZIndex = 3; fundo.Parent = grupo
+	for i = 1, 22 do
+		local l = Instance.new("Frame"); l.Size = UDim2.new(1, 0, 0, 1); l.Position = UDim2.new(0, 0, (i - 1) / 22, 0)
+		l.BackgroundColor3 = Color3.fromRGB(255, 60, 60); l.BackgroundTransparency = 0.93; l.BorderSizePixel = 0; l.Parent = grupo
+	end
+	-- colunas pontilhadas (textura do print)
+	for coluna = 1, 3 do
+		local xc = ({0.115, 0.62, 0.905})[coluna]
+		for d = 1, 16 do
+			local dot = Instance.new("Frame"); dot.Size = UDim2.new(0, 2, 0, 2)
+			dot.Position = UDim2.new(xc + math.random(-3, 3) / 1000, 0, d / 17, 0)
+			dot.BackgroundColor3 = Color3.fromRGB(140, 30, 45); dot.BackgroundTransparency = 0.6; dot.BorderSizePixel = 0; dot.ZIndex = 5; dot.Parent = grupo
+		end
+	end
+	-- Metal Semi-transparente com contorno branco
+	local metalImgs = {}
+	local offs = {{-3, -3}, {3, -3}, {-3, 3}, {3, 3}, {0, 0}}
+	for i, o in ipairs(offs) do
+		local img = Instance.new("ImageLabel")
+		img.Size = UDim2.new(0.6, 0, 0.92, 0); img.AnchorPoint = Vector2.new(0, 0.5)
+		img.Position = UDim2.new(-0.03, o[1], 0.5, o[2]); img.BackgroundTransparency = 1
+		img.Image = "rbxassetid://7007109846"; img.ScaleType = Enum.ScaleType.Fit; img.ZIndex = (i == 5) and 4 or 3
+		if i < 5 then img.ImageColor3 = Color3.fromRGB(255, 255, 255); img.ImageTransparency = 0.6
+		else img.ImageTransparency = 0.55 end
+		img.Parent = grupo; metalImgs[i] = img
+	end
+	local onda = Instance.new("Frame"); onda.Size = UDim2.new(0.7, 0, 0.26, 0); onda.Position = UDim2.new(0.86, 0, 0.5, 0)
+	onda.AnchorPoint = Vector2.new(1, 0.5); onda.BackgroundTransparency = 1; onda.ZIndex = 6; onda.Parent = grupo
+	local linhaBase = Instance.new("Frame"); linhaBase.Size = UDim2.new(1, 0, 0, 1); linhaBase.Position = UDim2.new(0, 0, 0.5, 0)
+	linhaBase.BackgroundColor3 = Color3.fromRGB(255, 70, 70); linhaBase.BackgroundTransparency = 0.55; linhaBase.BorderSizePixel = 0; linhaBase.Parent = onda
+	local N, barras = 30, {}
+	for i = 1, N do
+		local b = Instance.new("Frame"); b.AnchorPoint = Vector2.new(0.5, 0.5); b.Size = UDim2.new(0, 2, 0, 4)
+		b.Position = UDim2.new((i - 0.5) / N, 0, 0.5, 0); b.BackgroundColor3 = (i % 7 == 0) and Color3.fromRGB(255, 255, 255) or Color3.fromRGB(255, 90, 90)
+		b.BorderSizePixel = 0; b.Parent = onda; barras[i] = b
+	end
+	local decor = {}
+	for i = 1, 8 do
+		local s = Instance.new("Frame"); s.Size = UDim2.new(0, 10, 0, 3); s.Position = UDim2.new(0.78 + i * 0.024, 0, 0.9, 0)
+		s.BackgroundColor3 = Color3.fromRGB(255, 60, 60); s.BackgroundTransparency = 0.3; s.BorderSizePixel = 0; s.ZIndex = 6; s.Parent = grupo
+		decor[i] = s
+	end
+	task.spawn(function()
+		local t0 = tick()
+		while palcoMetalAtivo and grupo.Parent do
+			local t = tick() - t0
+			for i, b in ipairs(barras) do
+				local h = 3 + math.abs(math.sin(t * 4.2 + i * 0.55)) * 18 + math.random() * 5
+				if math.random() < 0.04 then h = h + math.random(10, 22) end
+				b.Size = UDim2.new(0, 2, 0, h)
+			end
+			for i, s in ipairs(decor) do s.BackgroundTransparency = (math.random() < 0.25) and 0.05 or math.random(30, 75) / 100 end
+			local dx = math.sin(t * 0.9) * 4; local dy = math.sin(t * 1.3) * 0.008
+			for i, img in ipairs(metalImgs) do
+				local o = offs[i]
+				img.Position = UDim2.new(-0.03, o[1] + dx, 0.5 + dy, o[2])
+			end
+			if math.random() < 0.02 then
+				local f = Instance.new("Frame"); f.Size = UDim2.new(1, 0, 0, math.random(2, 5)); f.Position = UDim2.new(0, 0, math.random(), 0)
+				f.BackgroundColor3 = Color3.fromRGB(255, 40, 60); f.BackgroundTransparency = 0.6; f.BorderSizePixel = 0; f.ZIndex = 7; f.Parent = grupo
+				TweenService:Create(f, TweenInfo.new(0.18), {BackgroundTransparency = 1}):Play()
+				task.delay(0.2, function() if f then f:Destroy() end end)
+			end
+			task.wait(0.05)
+		end
+	end)
+end
+
+local function efeitoMetalIntro()
+	task.spawn(function()
+		for _ = 1, 5 do
+			local img = Instance.new("ImageLabel"); img.Size = UDim2.new(0.7, 0, 0.7, 0); img.AnchorPoint = Vector2.new(0.5, 0.5)
+			img.Position = UDim2.new(0.5, 0, 0.5, 0); img.BackgroundTransparency = 1; img.Image = ID_IMG_METAL_NOVO
+			img.ScaleType = Enum.ScaleType.Fit; img.ZIndex = 30; img.Parent = gui
+			for k = 1, 4 do
+				img.Position = UDim2.new(0.5 + math.random(-10, 10) / 100, 0, 0.5 + math.random(-6, 6) / 100, 0)
+				img.ImageTransparency = math.random(0, 35) / 100
+				flashTela(0.03, (k % 2 == 0) and CIANO or Color3.fromRGB(255, 60, 60))
+				task.wait(0.05)
+			end
+			if img then img:Destroy() end
+			task.wait(0.12)
+		end
+		local img = Instance.new("ImageLabel"); img.Size = UDim2.new(0.85, 0, 0.85, 0); img.AnchorPoint = Vector2.new(0.5, 0.5)
+		img.Position = UDim2.new(0.5, 0, 0.5, 0); img.BackgroundTransparency = 1; img.Image = ID_IMG_METAL_NOVO
+		img.ScaleType = Enum.ScaleType.Fit; img.ZIndex = 31; img.Parent = gui
+		tremerCamera(1.0, 0.4); flashTela(0.2, Color3.fromRGB(255, 60, 60)); scanlines(0.5, CIANO, 0.2)
+		TweenService:Create(img, TweenInfo.new(0.45), {ImageTransparency = 1, Size = UDim2.new(1.05, 0, 1.05, 0)}):Play()
+		task.delay(0.5, function() if img then img:Destroy() end end)
+	end)
+end
+
+local function chuvaDeMine(qtd)
+	task.spawn(function()
+		for _ = 1, (qtd or 14) do
+			local l = Instance.new("TextLabel")
+			l.Size = UDim2.new(0, math.random(90, 150), 0, 50); l.AnchorPoint = Vector2.new(0.5, 0.5)
+			l.Position = UDim2.new(math.random(8, 92) / 100, 0, math.random(10, 90) / 100, 0)
+			l.BackgroundTransparency = 1; l.Text = "MINE"; l.TextColor3 = Color3.fromRGB(0, 255, 255)
+			l.TextStrokeTransparency = 0; l.TextStrokeColor3 = Color3.fromRGB(0, 40, 60)
+			l.Font = Enum.Font.SciFi; l.TextSize = math.random(22, 44); l.Rotation = math.random(-25, 25)
+			l.TextTransparency = 1; l.ZIndex = 44; l.Parent = gui
+			TweenService:Create(l, TweenInfo.new(0.2, Enum.EasingStyle.Back, Enum.EasingDirection.Out), {TextTransparency = 0}):Play()
+			task.delay(1.1, function() if l then TweenService:Create(l, TweenInfo.new(0.5), {TextTransparency = 1}):Play(); task.wait(0.55); if l then l:Destroy() end end end)
+			task.wait(0.06)
+		end
+		flashTela(0.12, Color3.fromRGB(0, 255, 255)); scanlines(0.6, Color3.fromRGB(0, 255, 255), 0.2)
+	end)
+end
+
+local function efeitoPianoMetal(dur)
+	task.spawn(function()
+		dur = dur or 6
+		vinheta(ROXO_ALMA, dur, 0.12)
+		local holder = Instance.new("Frame"); holder.Size = UDim2.new(0.9, 0, 0.12, 0); holder.Position = UDim2.new(0.5, 0, 0.98, 0)
+		holder.AnchorPoint = Vector2.new(0.5, 1); holder.BackgroundTransparency = 1; holder.ZIndex = 38; holder.Parent = gui
+		local N, teclas = 16, {}
+		for i = 1, N do
+			local k = Instance.new("Frame"); k.AnchorPoint = Vector2.new(0.5, 1); k.Size = UDim2.new(1 / N, -2, 1, 0); k.Position = UDim2.new((i - 0.5) / N, 0, 1, 0)
+			k.BackgroundColor3 = Color3.fromRGB(235, 235, 240); k.BorderSizePixel = 0; k.Parent = holder
+			Instance.new("UICorner", k).CornerRadius = UDim.new(0, 3); teclas[i] = k
+			if i % 2 == 0 then
+				local preta = Instance.new("Frame"); preta.AnchorPoint = Vector2.new(0.5, 1); preta.Size = UDim2.new(0.5 / N, 0, 0.6, 0); preta.Position = UDim2.new(i / N, 0, 1, 0)
+				preta.BackgroundColor3 = Color3.fromRGB(15, 12, 18); preta.BorderSizePixel = 0; preta.ZIndex = 39; preta.Parent = holder
+			end
+		end
+		local t0 = tick()
+		while tick() - t0 < dur and holder.Parent do
+			local idx = math.random(1, N); local k = teclas[idx]
+			if k then
+				k.BackgroundColor3 = Color3.fromRGB(255, 120, 140)
+				local nota = Instance.new("TextLabel"); nota.Text = (math.random() > 0.5) and "♪" or "♫"
+				nota.Size = UDim2.new(0, 30, 0, 30); nota.AnchorPoint = Vector2.new(0.5, 0.5)
+				nota.Position = UDim2.new((idx - 0.5) / N, 0, 0.97, 0); nota.BackgroundTransparency = 1
+				nota.TextColor3 = Color3.fromRGB(255, 120, 160); nota.TextSize = math.random(18, 30); nota.ZIndex = 41; nota.Parent = gui
+				TweenService:Create(nota, TweenInfo.new(2.2, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {Position = UDim2.new((idx - 0.5) / N + math.random(-8, 8) / 100, 0, -0.15, 0), TextTransparency = 1, Rotation = math.random(-40, 40)}):Play()
+				task.delay(2.4, function() if nota then nota:Destroy() end end)
+				task.delay(0.18, function() if k then k.BackgroundColor3 = Color3.fromRGB(235, 235, 240) end end)
+			end
+			task.wait(math.random(18, 42) / 100)
+		end
+		for _, d in ipairs(holder:GetDescendants()) do pcall(function() TweenService:Create(d, TweenInfo.new(0.4), {BackgroundTransparency = 1}):Play() end) end
+		task.delay(0.5, function() if holder then holder:Destroy() end end)
+	end)
+end
+
+local function efeitoGlitchCircuito()
+	scanlines(1.2, Color3.fromRGB(255, 60, 60), 0.3); glitchLegenda(1.2); tremerCamera(1.6, 0.9)
+	task.spawn(function()
+		for i = 1, 6 do flashTela(0.06, (i % 2 == 0) and Color3.fromRGB(0, 255, 255) or Color3.fromRGB(255, 60, 60)); task.wait(0.09) end
+	end)
+	task.spawn(function()
+		for i = 1, 10 do
+			local f = Instance.new("Frame"); f.Size = UDim2.new(0, math.random(60, 200), 0, 2)
+			f.Position = UDim2.new(math.random(0, 90) / 100, 0, math.random(0, 95) / 100, 0)
+			f.BackgroundColor3 = (i % 2 == 0) and Color3.fromRGB(0, 255, 255) or Color3.fromRGB(255, 60, 60)
+			f.BorderSizePixel = 0; f.ZIndex = 46; f.Rotation = (i % 3 == 0) and 90 or 0; f.Parent = gui
+			TweenService:Create(f, TweenInfo.new(0.2), {BackgroundTransparency = 1}):Play()
+			task.delay(0.25, function() if f then f:Destroy() end end); task.wait(0.05)
+		end
+	end)
+end
+
+local function efeitoBatalhaMetal(dur)
+	task.spawn(function()
+		dur = dur or 7
+		local t0 = tick()
+		barrasEQ(dur, Color3.fromRGB(0, 255, 255)); vinheta(Color3.fromRGB(255, 40, 60), dur, 0.35)
+		while tick() - t0 < dur do
+			tremerCamera(0.9 + math.random() * 0.7, 0.18)
+			linhasVelocidade(18, (math.random() > 0.5) and Color3.fromRGB(0, 255, 255) or Color3.fromRGB(255, 60, 60), 0.35)
+			if math.random() < 0.5 then flashTela(0.07, (math.random() > 0.5) and Color3.fromRGB(0, 255, 255) or Color3.fromRGB(255, 60, 60)) end
+			if math.random() < 0.4 then
+				local s = Instance.new("Frame"); s.AnchorPoint = Vector2.new(0.5, 0.5); s.Position = UDim2.new(0.5, 0, 0.5, 0)
+				s.Size = UDim2.new(0, 700, 0, 4); s.BackgroundColor3 = Color3.fromRGB(255, 255, 255); s.BorderSizePixel = 0
+				s.Rotation = math.random(-60, 60); s.BackgroundTransparency = 0.15; s.ZIndex = 39; s.Parent = gui
+				TweenService:Create(s, TweenInfo.new(0.25), {BackgroundTransparency = 1}):Play()
+				task.delay(0.3, function() if s then s:Destroy() end end)
+			end
+			if math.random() < 0.25 then aneisSonic(1, Color3.fromRGB(0, 255, 255), 0.7) end
+			if math.random() < 0.25 then estilhacos(Color3.fromRGB(255, 60, 60), 8) end
+			if math.random() < 0.12 then
+				local d = Instance.new("ImageLabel"); d.Size = UDim2.new(0, 300, 0, 300); d.AnchorPoint = Vector2.new(0.5, 0.5)
+				d.Position = UDim2.new(0.5, 0, 0.5, 0); d.BackgroundTransparency = 1; d.Image = ID_IMG_METAL_NOVO; d.ScaleType = Enum.ScaleType.Fit
+				d.ZIndex = 38; d.Rotation = math.random(-15, 15); d.Parent = gui
+				TweenService:Create(d, TweenInfo.new(0.25, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {Size = UDim2.new(0, 700, 0, 700), ImageTransparency = 1, Rotation = math.random(-30, 30)}):Play()
+				task.delay(0.35, function() if d then d:Destroy() end end)
+			end
+			task.wait(math.random(18, 40) / 100)
+		end
+		flashTela(0.4, Color3.fromRGB(255, 255, 255)); aneisSonic(4, Color3.fromRGB(0, 255, 255), 1.0); pulsoRadial(Color3.fromRGB(255, 60, 60), 1.2, 0.5); tremerCamera(2.2, 0.7)
+	end)
+end
+
+local function efeitoCinemaMetal()
+	if cinemaMetalTop then return end
+	local top = Instance.new("Frame"); top.Size = UDim2.new(1, 0, 0.1, 0); top.Position = UDim2.new(0, 0, -0.1, 0)
+	top.BackgroundColor3 = Color3.fromRGB(0, 0, 0); top.BorderSizePixel = 0; top.ZIndex = 45; top.Parent = gui
+	local bottom = Instance.new("Frame"); bottom.Size = UDim2.new(1, 0, 0.1, 0); bottom.Position = UDim2.new(0, 0, 1, 0)
+	bottom.BackgroundColor3 = Color3.fromRGB(0, 0, 0); bottom.BorderSizePixel = 0; bottom.ZIndex = 45; bottom.Parent = gui
+	cinemaMetalTop, cinemaMetalBottom = top, bottom
+	TweenService:Create(top, TweenInfo.new(2.5, Enum.EasingStyle.Sine, Enum.EasingDirection.Out), {Position = UDim2.new(0, 0, 0, 0)}):Play()
+	TweenService:Create(bottom, TweenInfo.new(2.5, Enum.EasingStyle.Sine, Enum.EasingDirection.Out), {Position = UDim2.new(0, 0, 0.9, 0)}):Play()
+end
+
+local function efeitoFogoMetal()
+	task.spawn(function()
+		if cinemaMetalTop then TweenService:Create(cinemaMetalTop, TweenInfo.new(1.0), {Position = UDim2.new(0, 0, -0.12, 0)}):Play() end
+		if cinemaMetalBottom then TweenService:Create(cinemaMetalBottom, TweenInfo.new(1.0), {Position = UDim2.new(0, 0, 1, 0)}):Play() end
+		task.delay(1.1, function()
+			if cinemaMetalTop then cinemaMetalTop:Destroy(); cinemaMetalTop = nil end
+			if cinemaMetalBottom then cinemaMetalBottom:Destroy(); cinemaMetalBottom = nil end
+		end)
+		flashTela(0.18, FOGO); tremerCamera(1.4, 0.55)
+		vinheta(Color3.fromRGB(255, 90, 20), 2.6, 0.35)
+		for i = 1, 30 do
+			local f = Instance.new("Frame"); local tam = math.random(26, 64)
+			f.AnchorPoint = Vector2.new(0.5, 0.5); f.Size = UDim2.new(0, tam, 0, tam * 1.5)
+			f.Position = UDim2.new(i / 31, 0, 1.1, 0)
+			f.BackgroundColor3 = Color3.fromRGB(255, math.random(90, 160), 20); f.BackgroundTransparency = 0.15
+			f.BorderSizePixel = 0; f.ZIndex = 44; f.Parent = gui
+			Instance.new("UICorner", f).CornerRadius = UDim.new(1, 0)
+			TweenService:Create(f, TweenInfo.new(math.random(8, 13) / 10, Enum.EasingStyle.Sine, Enum.EasingDirection.Out), {
+				Position = UDim2.new(i / 31 + math.random(-3, 3) / 100, 0, math.random(50, 85) / 100, 0),
+				BackgroundColor3 = Color3.fromRGB(255, 60, 10), Size = UDim2.new(0, tam * 0.5, 0, tam * 0.6), BackgroundTransparency = 1
+			}):Play()
+			task.delay(1.4, function() if f then f:Destroy() end end)
+			task.wait(0.03)
+		end
+		brasas(24, FOGO, 1.8)
+		scanlines(1.4, FOGO, 0.14)
+		task.delay(0.7, function()
+			flashTela(0.1, Color3.fromRGB(255, 120, 30)); tremerCamera(1.0, 0.3)
+		end)
+	end)
+end
+
+local function iniciarChamasMetal()
+	if chamasMetalAtivas then return end
+	chamasMetalAtivas = true
+	task.spawn(function()
+		local bordaGlow = Instance.new("Frame"); bordaGlow.Size = UDim2.new(1, 0, 1, 0); bordaGlow.BackgroundTransparency = 1; bordaGlow.BorderSizePixel = 0; bordaGlow.ZIndex = 47; bordaGlow.Parent = gui
+		local glow = Instance.new("UIStroke", bordaGlow); glow.Color = FOGO; glow.Thickness = 26; glow.Transparency = 0.55; glow.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
+		while chamasMetalAtivas and gui.Parent do
+			local borda = math.random(1, 4)
+			task.spawn(function()
+				local tam = math.random(18, 46); local f = Instance.new("Frame")
+				f.AnchorPoint = Vector2.new(0.5, 0.5); f.Size = UDim2.new(0, tam, 0, tam * 1.4)
+				if borda == 1 then f.Position = UDim2.new(math.random(0, 100) / 100, 0, -0.06, 0)
+				elseif borda == 2 then f.Position = UDim2.new(math.random(0, 100) / 100, 0, 1.05, 0)
+				elseif borda == 3 then f.Position = UDim2.new(-0.04, 0, math.random(0, 100) / 100, 0)
+				else f.Position = UDim2.new(1.03, 0, math.random(0, 100) / 100, 0) end
+				f.BackgroundColor3 = Color3.fromRGB(255, math.random(90, 160), 20); f.BackgroundTransparency = 0.25; f.BorderSizePixel = 0; f.ZIndex = 48; f.Parent = gui
+				Instance.new("UICorner", f).CornerRadius = UDim.new(1, 0)
+				local dy = (borda == 1) and 0.14 or (borda == 2) and -0.14 or math.random(-10, 10) / 100
+				local dx = (borda == 3) and 0.14 or (borda == 4) and -0.14 or math.random(-10, 10) / 100
+				TweenService:Create(f, TweenInfo.new(math.random(5, 9) / 10, Enum.EasingStyle.Sine, Enum.EasingDirection.Out), {
+					Position = UDim2.new(f.Position.X.Scale + dx, 0, f.Position.Y.Scale + dy, 0),
+					BackgroundColor3 = Color3.fromRGB(255, 60, 10), Size = UDim2.new(0, tam * 0.4, 0, tam * 0.5), BackgroundTransparency = 1
+				}):Play()
+				task.delay(1.0, function() if f then f:Destroy() end end)
+			end)
+			glow.Thickness = 22 + math.random(0, 14); glow.Transparency = 0.45 + math.random(0, 20) / 100
+			if math.random() < 0.06 then flashTela(0.05, FOGO) end
+			task.wait(0.07)
+		end
+		if bordaGlow then bordaGlow:Destroy() end
+	end)
+end
+
+local function pararChamasMetal() chamasMetalAtivas = false end
+
+-- efeitos exclusivos do Metal (seção 2:37–3:19)
+local METALFX = {}
+function METALFX.estatica(dur)
+	task.spawn(function()
+		dur = dur or 2.4
+		local grupo = Instance.new("CanvasGroup"); grupo.Size = UDim2.new(1, 0, 1, 0); grupo.BackgroundTransparency = 1; grupo.ZIndex = 40; grupo.Parent = gui
+		local linhas = {}
+		for i = 1, 40 do
+			local l = Instance.new("Frame"); l.Size = UDim2.new(1, 0, 1/40 + 0.002, 0); l.Position = UDim2.new(0, 0, (i - 1) / 40, 0)
+			l.BackgroundColor3 = Color3.fromRGB(190, 190, 200); l.BackgroundTransparency = 0.9; l.BorderSizePixel = 0; l.Parent = grupo
+			linhas[i] = l
+		end
+		local varre = {}
+		for i = 1, 26 do
+			local v = Instance.new("Frame"); v.Size = UDim2.new(0, 2, 1, 0); v.Position = UDim2.new(math.random(), 0, 0, 0)
+			v.BackgroundColor3 = Color3.fromRGB(255, 255, 255); v.BackgroundTransparency = 1; v.BorderSizePixel = 0; v.Parent = grupo
+			varre[i] = v
+		end
+		local lost = Instance.new("TextLabel"); lost.Size = UDim2.new(0, 380, 0, 44); lost.AnchorPoint = Vector2.new(0.5, 0.5); lost.Position = UDim2.new(0.5, 0, 0.5, 0)
+		lost.BackgroundTransparency = 1; lost.Text = "SIGNAL LOST"; lost.Font = Enum.Font.SciFi; lost.TextSize = 36
+		lost.TextColor3 = Color3.fromRGB(225, 225, 235); lost.TextStrokeTransparency = 0.4; lost.TextTransparency = 1; lost.Parent = grupo
+		local t0 = tick()
+		while tick() - t0 < dur and grupo.Parent do
+			for _, l in ipairs(linhas) do
+				l.BackgroundTransparency = (math.random() < 0.55) and math.random(55, 100) / 100 or 0.92
+			end
+			for _, v in ipairs(varre) do
+				v.Position = UDim2.new(math.random(), 0, 0, 0)
+				v.BackgroundTransparency = (math.random() < 0.3) and 0.35 or 1
+			end
+			lost.TextTransparency = (math.random() < 0.55) and 0.12 or 1
+			task.wait(0.06)
+		end
+		TweenService:Create(grupo, TweenInfo.new(0.3), {GroupTransparency = 1}):Play()
+		task.delay(0.35, function() if grupo then grupo:Destroy() end end)
+	end)
+end
+
+function METALFX.lockOn()
+	task.spawn(function()
+		local VERDE = Color3.fromRGB(40, 255, 90)
+		local grupo = Instance.new("Frame"); grupo.Size = UDim2.new(1, 0, 1, 0); grupo.BackgroundTransparency = 1; grupo.BorderSizePixel = 0; grupo.ZIndex = 41; grupo.Parent = gui
+		local function canto(x, y, dx, dy)
+			local c = Instance.new("Frame"); c.Size = UDim2.new(0, 70, 0, 70); c.AnchorPoint = Vector2.new(0.5, 0.5)
+			c.Position = UDim2.new(x + dx * 0.2, 0, y + dy * 0.2, 0); c.BackgroundTransparency = 1; c.ZIndex = 41; c.Parent = grupo
+			local h = Instance.new("Frame"); h.Size = UDim2.new(1, 0, 0, 4); h.Position = UDim2.new(0, 0, (dy < 0) and 1 or 0, (dy < 0) and -4 or 0)
+			h.BackgroundColor3 = VERDE; h.BorderSizePixel = 0; h.Parent = c
+			local v = Instance.new("Frame"); v.Size = UDim2.new(0, 4, 1, 0); v.Position = UDim2.new((dx < 0) and 1 or 0, (dx < 0) and -4 or 0, 0, 0)
+			v.BackgroundColor3 = VERDE; v.BorderSizePixel = 0; v.Parent = c
+			TweenService:Create(c, TweenInfo.new(0.45, Enum.EasingStyle.Back, Enum.EasingDirection.Out), {Position = UDim2.new(x, 0, y, 0), Size = UDim2.new(0, 46, 0, 46)}):Play()
+		end
+		canto(0.33, 0.30, 1, 1); canto(0.67, 0.30, -1, 1); canto(0.33, 0.70, 1, -1); canto(0.67, 0.70, -1, -1)
+		local cruzH = Instance.new("Frame"); cruzH.Size = UDim2.new(0.34, 0, 0, 1); cruzH.Position = UDim2.new(0.5, 0, 0.5, 0)
+		cruzH.AnchorPoint = Vector2.new(0.5, 0.5); cruzH.BackgroundColor3 = VERDE; cruzH.BackgroundTransparency = 0.5; cruzH.BorderSizePixel = 0; cruzH.ZIndex = 41; cruzH.Parent = grupo
+		local cruzV = Instance.new("Frame"); cruzV.Size = UDim2.new(0, 1, 0.34, 0); cruzV.Position = UDim2.new(0.5, 0, 0.5, 0)
+		cruzV.AnchorPoint = Vector2.new(0.5, 0.5); cruzV.BackgroundColor3 = VERDE; cruzV.BackgroundTransparency = 0.5; cruzV.BorderSizePixel = 0; cruzV.ZIndex = 41; cruzV.Parent = grupo
+		local txt = Instance.new("TextLabel"); txt.Size = UDim2.new(0, 340, 0, 30); txt.AnchorPoint = Vector2.new(0.5, 0.5); txt.Position = UDim2.new(0.5, 0, 0.74, 0)
+		txt.BackgroundTransparency = 1; txt.Text = "TARGET: SONIC"; txt.Font = Enum.Font.SciFi; txt.TextSize = 26
+		txt.TextColor3 = VERDE; txt.TextStrokeTransparency = 0.2; txt.TextStrokeColor3 = Color3.fromRGB(0, 40, 15); txt.TextTransparency = 1; txt.ZIndex = 42; txt.Parent = grupo
+		local sub = Instance.new("TextLabel"); sub.Size = UDim2.new(0, 340, 0, 20); sub.AnchorPoint = Vector2.new(0.5, 0.5); sub.Position = UDim2.new(0.5, 0, 0.79, 0)
+		sub.BackgroundTransparency = 1; sub.Text = "DON'T DO WHAT SONIC DOES"; sub.Font = Enum.Font.SciFi; sub.TextSize = 14
+		sub.TextColor3 = Color3.fromRGB(200, 255, 210); sub.TextTransparency = 1; sub.ZIndex = 42; sub.Parent = grupo
+		task.delay(0.5, function()
+			TweenService:Create(txt, TweenInfo.new(0.15), {TextTransparency = 0}):Play()
+			TweenService:Create(sub, TweenInfo.new(0.3), {TextTransparency = 0}):Play()
+			flashTela(0.1, VERDE); tremerCamera(0.7, 0.3)
+		end)
+		task.delay(1.5, function()
+			flashTela(0.2, VERDE); pulsoRadial(VERDE, 1.0, 0.35)
+			task.delay(0.25, function() flashTela(0.08, Color3.fromRGB(255, 60, 60)) end)
+			for _, d in ipairs(grupo:GetDescendants()) do pcall(function() if d:IsA("TextLabel") then TweenService:Create(d, TweenInfo.new(0.3), {TextTransparency = 1}):Play() else TweenService:Create(d, TweenInfo.new(0.3), {BackgroundTransparency = 1}):Play() end end) end
+			task.delay(0.4, function() if grupo then grupo:Destroy() end end)
+		end)
+	end)
+end
+
+function METALFX.pixels(qtd)
+	task.spawn(function()
+		qtd = qtd or 56
+		flashTela(0.18, Color3.fromRGB(230, 255, 255)); tremerCamera(1.4, 0.5)
+		for i = 1, qtd do
+			local tam = math.random(4, 10); local p = Instance.new("Frame"); p.Size = UDim2.new(0, tam, 0, tam)
+			p.AnchorPoint = Vector2.new(0.5, 0.5); p.Position = UDim2.new(0.5, 0, 0.5, 0)
+			p.BackgroundColor3 = (i % 3 == 0) and Color3.fromRGB(255, 255, 255) or ((i % 2 == 0) and CIANO or Color3.fromRGB(255, 60, 60))
+			p.BorderSizePixel = 0; p.Rotation = math.random(0, 90); p.ZIndex = 43; p.Parent = gui
+			local ang = math.random() * math.pi * 2; local dist = math.random(25, 48) / 100
+			TweenService:Create(p, TweenInfo.new(math.random(45, 80) / 100, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {
+				Position = UDim2.new(0.5 + math.cos(ang) * dist, 0, 0.5 + math.sin(ang) * dist * 0.6, 0),
+				Rotation = p.Rotation + math.random(-180, 180), Size = UDim2.new(0, 2, 0, 2), BackgroundTransparency = 1
+			}):Play()
+			task.delay(0.9, function() if p then p:Destroy() end end)
+			task.wait(0.006)
+		end
+	end)
+end
+
+function METALFX.circuitos(dur)
+	task.spawn(function()
+		dur = dur or 2.2
+		local traces, pontas = {}, {}
+		for _ = 1, 6 do
+			local horizontal = math.random() > 0.5
+			local x = math.random(5, 55) / 100; local y = math.random(10, 80) / 100
+			local segs, pts = {}, {}
+			for s = 1, 4 do
+				local len = math.random(8, 18) / 100
+				local f = Instance.new("Frame")
+				if horizontal then f.Size = UDim2.new(len, 0, 0, 2); f.Position = UDim2.new(x, 0, y, 0)
+				else f.Size = UDim2.new(0, 2, len * 1.3, 0); f.Position = UDim2.new(x, 0, y, 0) end
+				f.BackgroundColor3 = Color3.fromRGB(0, 255, 255); f.BackgroundTransparency = 1; f.BorderSizePixel = 0; f.ZIndex = 42; f.Parent = gui
+				table.insert(segs, f)
+				if horizontal then x = x + len else y = y + len * 1.3 end
+				table.insert(pts, {x = x, y = y})
+				horizontal = not horizontal
+			end
+			table.insert(traces, segs); table.insert(pontas, pts)
+		end
+		for ti, segs in ipairs(traces) do
+			for si, seg in ipairs(segs) do
+				TweenService:Create(seg, TweenInfo.new(0.12), {BackgroundTransparency = 0.1}):Play()
+				local pt = pontas[ti][si]
+				if pt then
+					local faisca = Instance.new("Frame"); faisca.Size = UDim2.new(0, 5, 0, 5); faisca.AnchorPoint = Vector2.new(0.5, 0.5)
+					faisca.Position = UDim2.new(pt.x, 0, pt.y, 0); faisca.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
+					faisca.BorderSizePixel = 0; faisca.ZIndex = 43; faisca.Parent = gui
+					TweenService:Create(faisca, TweenInfo.new(0.18), {BackgroundTransparency = 1, Size = UDim2.new(0, 1, 0, 1)}):Play()
+					task.delay(0.2, function() if faisca then faisca:Destroy() end end)
+				end
+				task.wait(0.04)
+			end
+			task.wait(0.05)
+		end
+		task.wait(dur - 1.5 > 0 and dur - 1.5 or 0.2)
+		flashTela(0.1, CIANO)
+		for _, segs in ipairs(traces) do
+			for _, seg in ipairs(segs) do TweenService:Create(seg, TweenInfo.new(0.4), {BackgroundTransparency = 1}):Play() end
+		end
+		task.delay(0.5, function() for _, segs in ipairs(traces) do for _, seg in ipairs(segs) do if seg then seg:Destroy() end end end end)
+	end)
+end
+
+function METALFX.tunel(dur)
+	task.spawn(function()
+		local t0 = tick(); local k = 0
+		while tick() - t0 < (dur or 2.3) do
+			k = k + 1
+			local r = Instance.new("Frame"); r.AnchorPoint = Vector2.new(0.5, 0.5); r.Position = UDim2.new(0.5, 0, 0.5, 0)
+			r.Size = UDim2.new(1.4, 0, 1.4, 0); r.BackgroundTransparency = 1; r.BorderSizePixel = 0; r.ZIndex = 41; r.Parent = gui
+			local st = Instance.new("UIStroke", r); st.Color = (k % 2 == 0) and CIANO or Color3.fromRGB(255, 60, 60); st.Thickness = 2; st.Transparency = 0.3
+			r.Rotation = (k % 2 == 0) and 8 or -8
+			TweenService:Create(r, TweenInfo.new(1.2), {Size = UDim2.new(0.08, 0, 0.08, 0), Rotation = r.Rotation + ((k % 2 == 0) and -60 or 60)}):Play()
+			TweenService:Create(st, TweenInfo.new(1.2), {Transparency = 1}):Play()
+			task.delay(1.3, function() if r then r:Destroy() end end)
+			task.wait(0.13)
+		end
+		flashTela(0.15, Color3.fromRGB(255, 255, 255)); tremerCamera(1.0, 0.4)
+	end)
+end
+
+function METALFX.alarme(dur)
+	task.spawn(function()
+		dur = dur or 2.6
+		local lbl = Instance.new("TextLabel"); lbl.Size = UDim2.new(0, 400, 0, 50); lbl.AnchorPoint = Vector2.new(0.5, 0.5); lbl.Position = UDim2.new(0.5, 0, 0.12, 0)
+		lbl.BackgroundTransparency = 1; lbl.Text = "⚠ SYSTEM OVERLOAD ⚠"; lbl.Font = Enum.Font.Arcade; lbl.TextSize = 30
+		lbl.TextColor3 = Color3.fromRGB(255, 50, 50); lbl.TextStrokeTransparency = 0; lbl.TextStrokeColor3 = Color3.fromRGB(60, 0, 0); lbl.ZIndex = 44; lbl.Parent = gui
+		local t0 = tick(); local lado = 1
+		while tick() - t0 < dur do
+			local slab = Instance.new("Frame"); slab.AnchorPoint = Vector2.new(0.5, 0.5); slab.Rotation = 25
+			slab.Size = UDim2.new(0.5, 0, 2.2, 0); slab.Position = UDim2.new(lado > 0 and -0.35 or 1.35, 0, 0.5, 0)
+			slab.BackgroundColor3 = Color3.fromRGB(255, 30, 50); slab.BackgroundTransparency = 0.82; slab.BorderSizePixel = 0; slab.ZIndex = 43; slab.Parent = gui
+			TweenService:Create(slab, TweenInfo.new(0.55, Enum.EasingStyle.Sine, Enum.EasingDirection.InOut), {Position = UDim2.new(lado > 0 and 1.35 or -0.35, 0, 0.5, 0)}):Play()
+			task.delay(0.6, function() if slab then slab:Destroy() end end)
+			lbl.TextTransparency = (lado > 0) and 0 or 0.75
+			lado = -lado
+			task.wait(0.42)
+		end
+		TweenService:Create(lbl, TweenInfo.new(0.3), {TextTransparency = 1}):Play()
+		task.delay(0.35, function() if lbl then lbl:Destroy() end end)
+	end)
+end
+
+function METALFX.rasgo(dur)
+	task.spawn(function()
+		dur = dur or 2.4
+		local fatias = {}
+		for i = 1, 14 do
+			local f = Instance.new("Frame"); f.Size = UDim2.new(1, 0, 1/14 + 0.003, 0); f.Position = UDim2.new(0, 0, (i - 1) / 14, 0)
+			f.BackgroundColor3 = Color3.fromRGB(250, 250, 255); f.BackgroundTransparency = 1; f.BorderSizePixel = 0; f.ZIndex = 42; f.Parent = gui
+			fatias[i] = f
+		end
+		local t0 = tick()
+		while tick() - t0 < dur do
+			for _, f in ipairs(fatias) do
+				if math.random() < 0.5 then
+					f.Position = UDim2.new(math.random(-6, 6) / 100, 0, f.Position.Y.Scale, 0)
+					f.BackgroundTransparency = math.random(55, 88) / 100
+				end
+			end
+			if math.random() < 0.3 then tremerCamera(0.6, 0.15) end
+			task.wait(0.09)
+		end
+		for _, f in ipairs(fatias) do TweenService:Create(f, TweenInfo.new(0.3), {BackgroundTransparency = 1}):Play() end
+		task.delay(0.4, function() for _, f in ipairs(fatias) do if f then f:Destroy() end end end)
+	end)
+end
+
+function METALFX.sobrecarga(dur)
+	task.spawn(function()
+		dur = dur or 2.6
+		local borda = Instance.new("Frame"); borda.Size = UDim2.new(1, 0, 1, 0); borda.BackgroundTransparency = 1; borda.BorderSizePixel = 0; borda.ZIndex = 43; borda.Parent = gui
+		local glow = Instance.new("UIStroke", borda); glow.Color = Color3.fromRGB(255, 255, 255); glow.Thickness = 2; glow.Transparency = 0.4; glow.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
+		local cnt = Instance.new("TextLabel"); cnt.Size = UDim2.new(0, 300, 0, 40); cnt.AnchorPoint = Vector2.new(0.5, 0.5); cnt.Position = UDim2.new(0.5, 0, 0.82, 0)
+		cnt.BackgroundTransparency = 1; cnt.Font = Enum.Font.SciFi; cnt.TextSize = 26; cnt.Text = "ENERGY 0%"
+		cnt.TextColor3 = Color3.fromRGB(255, 255, 255); cnt.TextStrokeTransparency = 0.4; cnt.TextStrokeColor3 = Color3.fromRGB(0, 0, 0); cnt.ZIndex = 44; cnt.Parent = gui
+		local prog = 0
+		local t0 = tick()
+		while tick() - t0 < dur do
+			glow.Thickness = 2 + math.random(0, 26); glow.Transparency = 0.2 + math.random(0, 40) / 100
+			prog = math.min(100, prog + math.random(4, 10)); cnt.Text = "ENERGY " .. prog .. "%"
+			if prog >= 80 then cnt.TextColor3 = Color3.fromRGB(255, 60, 60) end
+			if math.random() < 0.5 then flashTela(0.05, Color3.fromRGB(255, 255, 255)) end
+			if math.random() < 0.3 then tremerCamera(0.7, 0.12) end
+			task.wait(0.12)
+		end
+		cnt.Text = "ENERGY 100%"; flashTela(0.4, Color3.fromRGB(255, 255, 255))
+		if cnt then cnt:Destroy() end
+		if borda then borda:Destroy() end
+	end)
+end
+
+function METALFX.surpresa(tipo)
+	if tipo == 1 then
+		METALFX.estatica(2.4)
+	elseif tipo == 2 then
+		METALFX.lockOn()
+	elseif tipo == 3 then
+		METALFX.pixels(56)
+	elseif tipo == 4 then
+		METALFX.circuitos(2.4)
+	elseif tipo == 5 then
+		METALFX.tunel(2.3)
+	elseif tipo == 6 then
+		METALFX.alarme(2.6)
+	elseif tipo == 7 then
+		METALFX.rasgo(2.4)
+	elseif tipo == 8 then
+		METALFX.sobrecarga(2.6)
+	end
+end
+
+function METALFX.climax()
+	task.spawn(function()
+		vinheta(Color3.fromRGB(90, 12, 0), 4.6, 0.45)
+		iniciarChamasMetal()
+		task.delay(4.2, pararChamasMetal)
+		for onda = 1, 3 do
+			for i = 1, 12 do
+				local tam = math.random(34, 72); local col = Instance.new("Frame")
+				col.AnchorPoint = Vector2.new(0.5, 1); col.Size = UDim2.new(0, tam, 0, 0)
+				col.Position = UDim2.new((i + math.random(-25, 25) / 100) / 13, 0, 1.06, 0)
+				col.BackgroundColor3 = FOGO:Lerp(Color3.fromRGB(255, 225, 100), math.random() * 0.55)
+				col.BackgroundTransparency = 0.1; col.BorderSizePixel = 0; col.ZIndex = 43; col.Parent = gui
+				Instance.new("UICorner", col).CornerRadius = UDim.new(0, 10)
+				TweenService:Create(col, TweenInfo.new(math.random(7, 11) / 10, Enum.EasingStyle.Sine, Enum.EasingDirection.Out), {
+					Size = UDim2.new(0, tam * 0.55, 0, math.random(55, 95) * 7), BackgroundTransparency = 1
+				}):Play()
+				task.delay(1.3, function() if col then col:Destroy() end end)
+				task.wait(0.035)
+			end
+			flashTela(0.12, FOGO); tremerCamera(1.3, 0.4); aneisSonic(3, FOGO, 0.8)
+			task.wait(0.55)
+		end
+		brasas(40, FOGO, 2.2)
+		linhasVelocidade(24, FOGO, 0.9)
+		task.wait(0.5)
+		pulsoRadial(FOGO, 2.0, 0.2)
+		textoFantasma("IS MINE", FOGO, 1.7)
+		task.wait(1.3)
+		flashTela(0.15, Color3.fromRGB(255, 160, 40)); tremerCamera(1.6, 0.5)
+	end)
+end
+
+function METALFX.finalHue()
+	task.spawn(function()
+		vinheta(Color3.fromRGB(110, 10, 0), 3.6, 0.45)
+		iniciarChamasMetal()
+		task.delay(2.2, pararChamasMetal)
+		textoFantasma("HUE HUE HUE", FOGO, 2.2)
+		flashTela(0.16, FOGO); tremerCamera(1.4, 0.45)
+		aneisSonic(5, FOGO, 1.0)
+		scanlines(1.6, Color3.fromRGB(255, 120, 40), 0.12)
+		task.delay(0.35, function()
+			brasas(36, FOGO, 1.6); linhasVelocidade(20, FOGO, 0.7)
+		end)
+		task.delay(1.1, function()
+			flashTela(0.1, Color3.fromRGB(255, 200, 80)); tremerCamera(0.8, 0.25)
+		end)
+	end)
+end
+
+local EVENTOS_METAL = {
+	{t = 38.2, tipo = "intro_blink"},
+	{t = 40.0, tipo = "palco"},
+	{t = 77.0, tipo = "palco_fim"},
+	{t = 94.4, tipo = "mine"},
+	{t = 107.0, tipo = "piano"},
+	{t = 112.4, tipo = "circuito"},
+	{t = 113.2, tipo = "batalha"},
+	{t = 120.0, tipo = "cinema"},
+	{t = 131.0, tipo = "fogo"},
+	{t = 132.0, tipo = "chamas"},
+	{t = 157.0, tipo = "chamas_fim"},
+	{t = 158.5, tipo = "surpresa1"},
+	{t = 163.0, tipo = "surpresa2"},
+	{t = 168.0, tipo = "surpresa3"},
+	{t = 173.0, tipo = "surpresa4"},
+	{t = 178.0, tipo = "surpresa5"},
+	{t = 183.0, tipo = "surpresa6"},
+	{t = 188.0, tipo = "surpresa7"},
+	{t = 193.0, tipo = "surpresa8"},
+	{t = 196.0, tipo = "climax"},
+	{t = 199.6, tipo = "final"},
+}
+
+local function eventoMetal(ev)
+	local tipo = ev.tipo
+	if tipo == "intro_blink" then efeitoMetalIntro()
+	elseif tipo == "palco" then iniciarPalcoMetal()
+	elseif tipo == "palco_fim" then pararPalcoMetal(false)
+	elseif tipo == "mine" then chuvaDeMine(14)
+	elseif tipo == "piano" then efeitoPianoMetal(6.2)
+	elseif tipo == "circuito" then efeitoGlitchCircuito()
+	elseif tipo == "batalha" then efeitoBatalhaMetal(7)
+	elseif tipo == "cinema" then efeitoCinemaMetal()
+	elseif tipo == "fogo" then efeitoFogoMetal()
+	elseif tipo == "chamas" then iniciarChamasMetal()
+	elseif tipo == "chamas_fim" then pararChamasMetal()
+	elseif tipo == "surpresa1" then METALFX.surpresa(1)
+	elseif tipo == "surpresa2" then METALFX.surpresa(2)
+	elseif tipo == "surpresa3" then METALFX.surpresa(3)
+	elseif tipo == "surpresa4" then METALFX.surpresa(4)
+	elseif tipo == "surpresa5" then METALFX.surpresa(5)
+	elseif tipo == "surpresa6" then METALFX.surpresa(6)
+	elseif tipo == "surpresa7" then METALFX.surpresa(7)
+	elseif tipo == "surpresa8" then METALFX.surpresa(8)
+	elseif tipo == "climax" then METALFX.climax()
+	elseif tipo == "final" then METALFX.finalHue()
+	end
+end
+
+-- ✅ ANIMAR ROBOS CANTOS RESTAURADO (com upgrade: scanlines, EQ, taunt)
+local COR_EGGMAN = Color3.fromRGB(255, 150, 50)
 local function animarRobosCantos()
 	local function robo(x)
 		local r = Instance.new("ImageLabel"); r.Size = UDim2.new(0, 0, 0, 0); r.AnchorPoint = Vector2.new(0.5, 0.5); r.Position = UDim2.new(x, 0, 1.5, 0)
-		r.BackgroundTransparency = 1; r.Image = ID_ROBOS; r.ScaleType = Enum.ScaleType.Fit; r.Parent = gui
+		r.BackgroundTransparency = 1; r.Image = ID_ROBOS; r.ScaleType = Enum.ScaleType.Fit; r.ZIndex = 20; r.Parent = gui
+		local st = Instance.new("UIStroke", r); st.Color = COR_EGGMAN; st.Thickness = 2; st.Transparency = 0.6
 		TweenService:Create(r, TweenInfo.new(0.8, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {Position = UDim2.new(x, 0, 0.5, 0), Size = UDim2.new(0, 600, 0, 600)}):Play()
+		task.spawn(function()
+			local t0 = tick()
+			while tick() - t0 < 1.0 and r and r.Parent do
+				r.Rotation = math.random(-6, 6)
+				task.wait(0.08)
+			end
+			if r then r.Rotation = 0 end
+		end)
 		task.delay(1.0, function() if r then TweenService:Create(r, TweenInfo.new(0.8), {Position = UDim2.new(x, 0, 1.5, 0), ImageTransparency = 1}):Play(); task.wait(0.9); r:Destroy() end end)
 	end
 	robo(0.2); robo(0.8)
 	local eggman = Instance.new("ImageLabel"); eggman.Size = UDim2.new(0, 300, 0, 300); eggman.AnchorPoint = Vector2.new(0.5, 0.5); eggman.Position = UDim2.new(-0.2, 0, 0.5, 0)
-	eggman.BackgroundTransparency = 1; eggman.Image = ID_EGGMAN; eggman.ScaleType = Enum.ScaleType.Fit; eggman.Parent = gui
+	eggman.BackgroundTransparency = 1; eggman.Image = ID_EGGMAN; eggman.ScaleType = Enum.ScaleType.Fit; eggman.ZIndex = 21; eggman.Parent = gui
+	local stE = Instance.new("UIStroke", eggman); stE.Color = COR_EGGMAN; stE.Thickness = 3; stE.Transparency = 0.4
 	TweenService:Create(eggman, TweenInfo.new(1.0, Enum.EasingStyle.Sine, Enum.EasingDirection.Out), {Position = UDim2.new(0.5, 0, 0.3, 0)}):Play()
 	task.delay(1.0, function() if eggman then TweenService:Create(eggman, TweenInfo.new(1.0), {Position = UDim2.new(1.2, 0, 0.6, 0)}):Play(); task.wait(1.0); eggman:Destroy() end end)
+	-- upgrade: peso de vilão
+	scanlines(1.4, COR_EGGMAN, 0.16)
+	barrasEQ(1.8, COR_EGGMAN)
+	flashTela(0.12, COR_EGGMAN)
+	pulsoRadial(COR_EGGMAN, 1.0, 0.35)
+	tremerCamera(0.5, 0.3)
+	if math.random() < 0.6 then
+		local taunts = {"HO HO HO!", "HAHAHA!", "EGGMAN!", "YES!"}
+		task.delay(0.25, function() textoFantasma(taunts[math.random(#taunts)], COR_EGGMAN, 1.3) end)
+	end
 end
 
 -- ✅ CRIAR LEFT RIGHT PISCANDO RESTAURADO
@@ -774,8 +1725,12 @@ local function ondaDeChoqueKnuckles(cor, qtd)
 			local st = Instance.new("UIStroke", f)
 			st.Color = cor or VERMELHO
 			st.Thickness = 8
+			local st2 = Instance.new("UIStroke", f)
+			st2.Color = Color3.fromRGB(255, 220, 190)
+			st2.Thickness = 2
 			TweenService:Create(f, TweenInfo.new(1.2, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {Size = UDim2.new(0, 1200, 0, 1200)}):Play()
 			TweenService:Create(st, TweenInfo.new(1.2, Enum.EasingStyle.Quad, Enum.EasingDirection.In), {Transparency = 1, Thickness = 1}):Play()
+			TweenService:Create(st2, TweenInfo.new(1.0, Enum.EasingStyle.Quad, Enum.EasingDirection.In), {Transparency = 1}):Play()
 			task.delay(1.3, function() if f then f:Destroy() end end)
 			task.wait(0.15)
 		end
@@ -813,23 +1768,23 @@ local function corPorNome(n) if n == "vermelho" then return VERMELHO elseif n ==
 local function eventoSonic(ev)
 	local tipo = ev.tipo
 	if tipo == "aviso" then flashTela(0.22, CIANO); mostrarLetraGrande(ev.txt, ev.dur or 2.0); tremerCamera(0.8, 0.35); linhasVelocidade(24, AZUL, 0.6)
-	elseif tipo == "burst" then flashTela(0.16, CIANO); linhasVelocidade(32, AZUL, 0.6); tremerCamera(0.55, 0.25)
+	elseif tipo == "burst" then flashTela(0.16, CIANO); linhasVelocidade(32, AZUL, 0.6); tremerCamera(0.55, 0.25); estilhacos(CIANO, 8); pulsoRadial(AZUL, 0.7, 0.3)
 	elseif tipo == "flashbranco" then flashTela(0.28, Color3.fromRGB(255, 255, 255)); linhasVelocidade(20, Color3.fromRGB(255,255,255), 0.45)
-	elseif tipo == "aneis" then aneisSonic(ev.q or 6, OURO, 0.9)
+	elseif tipo == "aneis" then aneisSonic(ev.q or 6, OURO, 0.9); pulsoRadial(OURO, 0.9, 0.28)
 	elseif tipo == "glitch" then glitchLegenda(0.55); flashTela(0.08, VERMELHO); task.delay(0.12, function() flashTela(0.08, CIANO) end); tremerCamera(0.4, 0.3)
 	elseif tipo == "vinheta" then vinheta(corPorNome(ev.cor), ev.dur or 2.5, ev.forca or 0.42)
 	elseif tipo == "speedlines" then task.spawn(function() local t0 = tick(); while tick() - t0 < (ev.dur or 2.5) do linhasVelocidade(14, AZUL, 0.5); task.wait(0.28) end end)
 	elseif tipo == "corrida" then corrida(AZUL, VERMELHO); tremerCamera(0.3, 0.2)
-	elseif tipo == "socos" then task.spawn(function() for i = 1, (ev.n or 4) do flashTela(0.1, CIANO); tremerCamera(0.9, 0.15); linhasVelocidade(18, AZUL, 0.35); task.wait(0.22) end end)
-	elseif tipo == "solo" then local dur = ev.dur or 20; barrasEQ(dur, AZUL); vinheta(AZUL, dur, 0.3); task.spawn(function() local t0 = tick(); while tick() - t0 < dur do raio(CIANO, 0.16); if math.random() < 0.28 then flashTela(0.07, CIANO) end; task.wait(math.random(22, 65)/100) end end)
+	elseif tipo == "socos" then task.spawn(function() for i = 1, (ev.n or 4) do flashTela(0.1, CIANO); tremerCamera(0.9, 0.15); linhasVelocidade(18, AZUL, 0.35); estilhacos(CIANO, 10); pulsoRadial(CIANO, 0.5, 0.4); task.wait(0.22) end end)
+	elseif tipo == "solo" then local dur = ev.dur or 20; barrasEQ(dur, AZUL); vinheta(AZUL, dur, 0.3); task.spawn(function() local t0 = tick(); while tick() - t0 < dur do raio(CIANO, 0.16); if math.random() < 0.28 then flashTela(0.07, CIANO) end; if math.random() < 0.18 then pulsoRadial(AZUL, 0.8, 0.28) end; task.wait(math.random(22, 65)/100) end end)
 	elseif tipo == "circulo" then espiral(CIANO, 3.2, 26, 1.6); aneisSonic(3, AZUL, 1.2)
 	elseif tipo == "alerta" then vinheta(VERMELHO, 3.0, 0.6); tremerCamera(1.1, 0.6); flashTela(0.14, VERMELHO); glitchLegenda(0.6)
 	elseif tipo == "correntes" then correntes(Color3.fromRGB(190, 195, 210), ev.quebrar or 3)
-	elseif tipo == "liberdade" then flashTela(0.5, Color3.fromRGB(255, 255, 255)); aneisSonic(10, OURO, 1.1); linhasVelocidade(40, CIANO, 0.8); tremerCamera(1.3, 0.6); vinheta(OURO, 3.0, 0.4)
+	elseif tipo == "liberdade" then flashTela(0.5, Color3.fromRGB(255, 255, 255)); aneisSonic(10, OURO, 1.1); linhasVelocidade(40, CIANO, 0.8); tremerCamera(1.3, 0.6); vinheta(OURO, 3.0, 0.4); estilhacos(OURO, 14); pulsoRadial(OURO, 1.2, 0.5)
 	elseif tipo == "fogo" then brasas(70, FOGO, 2.2); vinheta(FOGO, 3.5, 0.45); tremerCamera(0.7, 0.5); flashTela(0.14, FOGO); task.delay(2.0, function() brasas(50, FOGO, 2.0) end)
-	elseif tipo == "limitbreak" then vinheta(OURO, 4.0, 0.55); aneisSonic(8, OURO, 1.0); task.spawn(function() for i = 1, 10 do linhasVelocidade(22, OURO, 0.45); task.wait(0.25) end end); tremerCamera(0.9, 0.5)
+	elseif tipo == "limitbreak" then vinheta(OURO, 4.0, 0.55); aneisSonic(8, OURO, 1.0); task.spawn(function() for i = 1, 10 do linhasVelocidade(22, OURO, 0.45); task.wait(0.25) end end); tremerCamera(0.9, 0.5); pulsoRadial(OURO, 1.0, 0.5); textoFantasma("LIMIT BREAK", OURO, 1.4)
 	elseif tipo == "furacao" then espiral(AZUL, 3.5, 40, 5); vinheta(AZUL, 3.0, 0.4); tremerCamera(0.6, 0.8)
-	elseif tipo == "final" then flashTela(0.6, Color3.fromRGB(255, 255, 255)); aneisSonic(6, CIANO, 1.2); tremerCamera(0.8, 0.5)
+	elseif tipo == "final" then flashTela(0.6, Color3.fromRGB(255, 255, 255)); aneisSonic(6, CIANO, 1.2); tremerCamera(0.8, 0.5); estilhacos(CIANO, 12); pulsoRadial(CIANO, 1.1, 0.45)
 	elseif tipo == "sequencia_sonic_correndo" then sequenciaSonicCorrendo()
 	elseif tipo == "imagem_limite" then mostrarImagemLimite(ev.dur or 1.5)
 	end
@@ -848,13 +1803,13 @@ local EVENTOS_KNUCKLES = {
 local function eventoKnuckles(ev)
 	local tipo = ev.tipo
 	if tipo == "desafio" then flashTela(0.2, VERMELHO); tremerCamera(1.5, 0.4); linhasVelocidade(30, VERMELHO, 0.6); mostrarLetraGrande("BRING IT!", 1.5)
-	elseif tipo == "burst" then flashTela(0.15, VERMELHO); tremerCamera(1.2, 0.3); linhasVelocidade(35, VERMELHO, 0.7); brasas(40, FOGO, 1.5)
+	elseif tipo == "burst" then flashTela(0.15, VERMELHO); tremerCamera(1.2, 0.3); linhasVelocidade(35, VERMELHO, 0.7); brasas(40, FOGO, 1.5); estilhacos(FOGO, 10)
 	elseif tipo == "left_right" then tremerCamera(1.8, 0.4); flashTela(0.1, VERMELHO); linhasVelocidade(25, FOGO, 0.5)
 	elseif tipo == "fury_massivo" then efeitoFuryKnuckles(); mostrarLetraGrande("FEEL THE FURY!", 2.5)
-	elseif tipo == "fury_intenso" then tremerCamera(2.0, 0.6); flashTela(0.25, VERMELHO); vinheta(VERMELHO, 2.0, 0.6); ondaDeChoqueKnuckles(VERMELHO, 4); brasas(60, FOGO, 2.0)
+	elseif tipo == "fury_intenso" then tremerCamera(2.0, 0.6); flashTela(0.25, VERMELHO); vinheta(VERMELHO, 2.0, 0.6); ondaDeChoqueKnuckles(VERMELHO, 4); brasas(60, FOGO, 2.0); pulsoRadial(VERMELHO, 1.0, 0.5)
 	elseif tipo == "fury_calmo" then tremerCamera(1.0, 0.5); vinheta(VERMELHO, 2.5, 0.5); linhasVelocidade(20, FOGO, 1.0)
-	elseif tipo == "emotional" then vinheta(OURO, 3.0, 0.4); tremerCamera(0.8, 0.4); aneisSonic(8, OURO, 1.2)
-	elseif tipo == "final" then flashTela(0.5, VERMELHO); tremerCamera(1.5, 0.6); vinheta(VERMELHO, 3.0, 0.6); brasas(70, FOGO, 2.5); ondaDeChoqueKnuckles(VERMELHO, 5)
+	elseif tipo == "emotional" then vinheta(OURO, 3.0, 0.4); tremerCamera(0.8, 0.4); aneisSonic(8, OURO, 1.2); pulsoRadial(OURO, 1.2, 0.35)
+	elseif tipo == "final" then flashTela(0.5, VERMELHO); tremerCamera(1.5, 0.6); vinheta(VERMELHO, 3.0, 0.6); brasas(70, FOGO, 2.5); ondaDeChoqueKnuckles(VERMELHO, 5); estilhacos(FOGO, 16); pulsoRadial(VERMELHO, 1.2, 0.55)
 	end
 end
 
@@ -862,6 +1817,7 @@ end
 local function efeitoParticulasAzuis()
 	task.spawn(function()
 		tremerCamera(1.5, 0.3)
+		pulsoRadial(AZUL, 1.2, 0.35)
 		for i = 1, 40 do
 			local p = Instance.new("Frame")
 			p.Size = UDim2.new(0, math.random(4, 10), 0, math.random(4, 10))
@@ -886,24 +1842,58 @@ local function efeitoCoracaoTrancado()
 	task.spawn(function()
 		flashTela(0.1, Color3.fromRGB(255, 255, 255))
 		local heart = Instance.new("Frame")
-		heart.Size = UDim2.new(0, 120, 0, 120)
+		heart.Size = UDim2.new(0, 126, 0, 112)
 		heart.Position = UDim2.new(0.5, 0, 0.5, 0)
 		heart.AnchorPoint = Vector2.new(0.5, 0.5)
 		heart.BackgroundTransparency = 1
 		heart.ZIndex = 45
 		heart.Parent = gui
-		local c1 = Instance.new("Frame"); c1.Size = UDim2.new(0.5, 0, 0.5, 0); c1.Position = UDim2.new(0, 0, 0, 0); c1.BackgroundColor3 = Color3.fromRGB(255, 100, 150); c1.Parent = heart; Instance.new("UICorner", c1).CornerRadius = UDim.new(1,0)
-		local c2 = Instance.new("Frame"); c2.Size = UDim2.new(0.5, 0, 0.5, 0); c2.Position = UDim2.new(0.5, 0, 0, 0); c2.BackgroundColor3 = Color3.fromRGB(255, 100, 150); c2.Parent = heart; Instance.new("UICorner", c2).CornerRadius = UDim.new(1,0)
-		local c3 = Instance.new("Frame"); c3.Size = UDim2.new(1, 0, 0.5, 0); c3.Position = UDim2.new(0, 0, 0.5, 0); c3.BackgroundColor3 = Color3.fromRGB(255, 100, 150); c3.Parent = heart
+		-- aura (estilo Blaze: rosa/roxo flamejante)
+		for i = 1, 3 do
+			local aura = Instance.new("Frame")
+			aura.Size = UDim2.new(1, 40 * i, 1, 36 * i); aura.AnchorPoint = Vector2.new(0.5, 0.5); aura.Position = UDim2.new(0.5, 0, 0.5, 0)
+			aura.BackgroundColor3 = (i == 1) and Color3.fromRGB(255, 90, 170) or Color3.fromRGB(180, 80, 255)
+			aura.BackgroundTransparency = 0.78 + i * 0.04; aura.BorderSizePixel = 0; aura.ZIndex = 44; aura.Parent = heart
+			Instance.new("UICorner", aura).CornerRadius = UDim.new(1, 0)
+			TweenService:Create(aura, TweenInfo.new(0.9 + i * 0.15, Enum.EasingStyle.Sine, Enum.EasingDirection.InOut), {BackgroundTransparency = 0.92, Size = UDim2.new(1, 60 * i, 1, 54 * i)}):Play()
+		end
+		-- coração pixel-art
+		local GRELHA = {
+			{0, 1, 1, 0, 0, 0, 1, 1, 0},
+			{1, 1, 1, 1, 0, 1, 1, 1, 1},
+			{1, 1, 1, 1, 1, 1, 1, 1, 1},
+			{1, 1, 1, 1, 1, 1, 1, 1, 1},
+			{0, 1, 1, 1, 1, 1, 1, 1, 0},
+			{0, 0, 1, 1, 1, 1, 1, 0, 0},
+			{0, 0, 0, 1, 1, 1, 0, 0, 0},
+			{0, 0, 0, 0, 1, 0, 0, 0, 0},
+		}
+		local CORES = {
+			Color3.fromRGB(255, 130, 190), Color3.fromRGB(250, 105, 205), Color3.fromRGB(240, 85, 225), Color3.fromRGB(225, 75, 235),
+			Color3.fromRGB(210, 75, 245), Color3.fromRGB(195, 80, 255), Color3.fromRGB(180, 85, 255), Color3.fromRGB(255, 140, 200),
+		}
+		local PXH = 14
+		for r, linha in ipairs(GRELHA) do
+			for c, v in ipairs(linha) do
+				if v == 1 then
+					local px = Instance.new("Frame")
+					px.Size = UDim2.new(0, PXH, 0, PXH)
+					px.Position = UDim2.new(0, (c - 1) * PXH, 0, (r - 1) * PXH)
+					px.BackgroundColor3 = CORES[r]; px.BorderSizePixel = 0; px.ZIndex = 45; px.Parent = heart
+				end
+			end
+		end
+		local brilho = Instance.new("Frame"); brilho.Size = UDim2.new(0, PXH, 0, PXH); brilho.Position = UDim2.new(0, 1 * PXH, 0, 1 * PXH)
+		brilho.BackgroundColor3 = Color3.fromRGB(255, 235, 250); brilho.BorderSizePixel = 0; brilho.ZIndex = 46; brilho.Parent = heart
 		local lock = Instance.new("TextLabel")
 		lock.Size = UDim2.new(0.6, 0, 0.6, 0)
-		lock.Position = UDim2.new(0.5, 0, 0.5, 0)
+		lock.Position = UDim2.new(0.5, 0, 0.55, 0)
 		lock.AnchorPoint = Vector2.new(0.5, 0.5)
 		lock.BackgroundTransparency = 1
 		lock.Text = "🔒"
-		lock.TextSize = 40
+		lock.TextSize = 36
 		lock.TextColor3 = OURO
-		lock.ZIndex = 46
+		lock.ZIndex = 47
 		lock.Parent = heart
 		local scale = Instance.new("UIScale", heart)
 		task.spawn(function()
@@ -1664,7 +2654,8 @@ end)
 -- ============================================================
 -- 🔄 LOOP PRINCIPAL
 -- ============================================================
-RunService.Heartbeat:Connect(function()
+connLetras = RunService.Heartbeat:Connect(function()
+	if LMS_MORTO then return end
 	if musicaAtual and musicaAtual.som then
 		if not musicaAtual.som.IsPlaying then musicaAtual.som:Play() end
 
@@ -1672,7 +2663,10 @@ RunService.Heartbeat:Connect(function()
 		if musicaAtual.info.eventosSonic then tempo = tempo + OFFSET_SONIC end
 		local segInt = math.floor(tempo)
 
-		if segInt ~= ultimoTempoEfeito and musicaAtual.info.nome == "YOU CAN'T DO ANYTHING" then dispararEfeitoMetal(segInt, tempo); ultimoTempoEfeito = segInt end
+		if segInt ~= ultimoTempoEfeito and musicaAtual.info.nome == "YOU CAN'T DO ANYTHING" then
+			dispararEfeitoMetal(segInt, tempo); ultimoTempoEfeito = segInt
+			if math.random() < 0.35 then scanlines(0.4, Color3.fromRGB(0, 255, 255), 0.14) end
+		end
 
 		if musicaAtual.info.robos and #musicaAtual.info.robos > 0 then
 			for _, t in ipairs(musicaAtual.info.robos) do if segInt == t and ultimoTempoEfeito ~= t then animarRobosCantos(); ultimoTempoEfeito = t; break end end
@@ -1728,6 +2722,16 @@ RunService.Heartbeat:Connect(function()
 			iniciarParticulasAmy()
 		end
 
+		if musicaAtual.info.eventosMetal then
+			if tempo < 2 and next(metalFeitos) ~= nil then metalFeitos = {} end
+			for i, ev in ipairs(EVENTOS_METAL) do
+				if not metalFeitos[i] and tempo >= ev.t then
+					metalFeitos[i] = true
+					task.spawn(eventoMetal, ev)
+				end
+			end
+		end
+
 		local cfgPlaca = musicaAtual.info.placa
 		if cfgPlaca then
 			if tempo >= cfgPlaca.inicio and tempo < cfgPlaca.fim and not placaJaMostrada then 
@@ -1740,36 +2744,52 @@ RunService.Heartbeat:Connect(function()
 			aplicarEstiloLegenda(musicaAtual.info); local textoAtual, textoSpecial, textoEcho, textoBig, textoDur = "", "", false, false, nil
 			for _, entrada in ipairs(letra) do if tempo >= entrada.time then textoAtual = entrada.text or ""; textoSpecial = entrada.special or ""; textoEcho = entrada.echo or false; textoBig = entrada.big or false; textoDur = entrada.dur else break end end
 
-			if estiloLegendaAtual == "sonic" then gradLetra.Offset = Vector2.new(math.sin(tempo*1.6)*0.18, 0); gradGrande.Offset = Vector2.new(math.sin(tempo*1.6)*0.18, 0) end
+			local cfgEstilo = estiloAtualCfg or ESTILOS_MUSICA.padrao
+			if cfgEstilo.grad then
+				local shimmer = math.sin(tempo * 1.6) * 0.18
+				gradLetra.Offset = Vector2.new(shimmer, 0); gradGrande.Offset = Vector2.new(shimmer, 0)
+			end
 
 			if textoAtual ~= "" and textoBig then
-				if textoAtual ~= ultimaLetra then ultimaLetra = textoAtual; mostrarLetraGrande(textoAtual, textoDur or 1.8) end
-				if legendaVisivel then TweenService:Create(labelLetra, TweenInfo.new(0.25), {TextTransparency = 1}):Play(); TweenService:Create(labelLetraContainer, TweenInfo.new(0.25), {BackgroundTransparency = 1}):Play(); legendaVisivel = false end
+				if textoAtual ~= ultimaLetra then
+					ultimaLetra = textoAtual; mostrarLetraGrande(textoAtual, textoDur or 1.8)
+					if cfgEstilo.grad then aneisSonic(2, cfgEstilo.grad[2], 1.1); vinheta(cfgEstilo.grad[2], 0.5, 0.18) end
+				end
+				if legendaVisivel then TweenService:Create(labelLetra, TweenInfo.new(0.25), {TextTransparency = 1}):Play(); TweenService:Create(labelGlow, TweenInfo.new(0.25), {TextTransparency = 1}):Play(); TweenService:Create(labelLetraContainer, TweenInfo.new(0.25), {BackgroundTransparency = 1}):Play(); legendaVisivel = false end
 			elseif textoAtual ~= "" then
 				esconderLetraGrande()
 				if not legendaVisivel then
-					labelLetraContainer.Visible = true; labelLetraContainer.BackgroundTransparency = 1; labelLetra.TextTransparency = 1
+					labelLetraContainer.Visible = true; labelLetraContainer.BackgroundTransparency = 1; labelLetra.TextTransparency = 1; labelGlow.TextTransparency = 1
 					if not legendaSemFundo then TweenService:Create(labelLetraContainer, TweenInfo.new(0.25), {BackgroundTransparency = 0.35}):Play() end
-					TweenService:Create(labelLetra, TweenInfo.new(0.25), {TextTransparency = 0}):Play(); legendaVisivel = true
+					legendaVisivel = true
 				end
-				labelLetra.Text = textoAtual
-				if estiloLegendaAtual == "sonic" then local n = #textoAtual; labelLetra.TextSize = (n > 60 and 20) or (n > 45 and 24) or (n > 32 and 27) or 30; labelLetra.TextStrokeColor3 = Color3.fromRGB(0, 35, 90)
-				elseif legendaSemFundo then labelLetra.TextSize = textoEcho and 21 or 26; labelLetra.TextColor3 = Color3.fromRGB(255, 110, 200); labelLetra.TextStrokeColor3 = Color3.fromRGB(80, 15, 55)
-				else labelLetra.TextColor3 = musicaAtual.info.cor; labelLetra.TextStrokeColor3 = musicaAtual.info.cor:Lerp(Color3.new(0, 0, 0), 0.55) end
+				labelLetra.Text = textoAtual; labelGlow.Text = textoAtual
+				if cfgEstilo.size then
+					local n = #textoAtual
+					local tam = cfgEstilo.size - ((n > 60 and 8) or (n > 45 and 5) or (n > 32 and 2) or 0)
+					labelLetra.TextSize = tam; labelGlow.TextSize = tam
+				end
+				if cfgEstilo.semFundo then
+					labelLetra.TextColor3 = Color3.fromRGB(255, 255, 255)
+				else
+					labelLetra.TextColor3 = musicaAtual.info.cor; labelLetra.TextStrokeColor3 = musicaAtual.info.cor:Lerp(Color3.new(0, 0, 0), 0.55)
+				end
+				if cfgEstilo.grad then labelGlow.TextTransparency = 0.55 + math.sin(tempo * 3) * 0.3 else labelGlow.TextTransparency = 1 end
 
 				if textoSpecial == "LEFT_RIGHT" then if not textoEspecialAtivo then textoEspecialAtivo = true; criarLeftRightPiscando(musicaAtual.info.cor) end
 				else if textoEspecialAtivo then textoEspecialAtivo = false; for _, lbl in ipairs(letrasEspeciais) do if lbl then lbl:Destroy() end end; letrasEspeciais = {} end end
 
 				if textoAtual ~= ultimaLetra then
-					ultimaLetra = textoAtual; labelLetra.TextTransparency = 0.55; labelLetra.Size = UDim2.new(0.93, -20, 0.93, -20)
-					TweenService:Create(labelLetra, TweenInfo.new(0.30, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {TextTransparency = 0, Size = UDim2.new(1, -20, 1, -20)}):Play()
+					ultimaLetra = textoAtual
+					entradaDeLetra(textoAtual)
 				end
 			else
-				esconderLetraGrande()
+				esconderLetraGrande(); letraAnimToken = letraAnimToken + 1
 				if legendaVisivel then
 					TweenService:Create(labelLetra, TweenInfo.new(0.55, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {TextTransparency = 1}):Play()
+					TweenService:Create(labelGlow, TweenInfo.new(0.55, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {TextTransparency = 1}):Play()
 					TweenService:Create(labelLetraContainer, TweenInfo.new(0.55, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {BackgroundTransparency = 1}):Play()
-					task.delay(0.6, function() if labelLetra.TextTransparency >= 0.95 then labelLetraContainer.Visible = false; labelLetra.Text = "" end end); legendaVisivel = false
+					task.delay(0.6, function() if labelLetra.TextTransparency >= 0.95 then labelLetraContainer.Visible = false; labelLetra.Text = ""; labelGlow.Text = "" end end); legendaVisivel = false
 				end
 				if textoEspecialAtivo then textoEspecialAtivo = false; for _, lbl in ipairs(letrasEspeciais) do if lbl then lbl:Destroy() end end; letrasEspeciais = {} end
 				ultimaLetra = ""
@@ -1777,8 +2797,10 @@ RunService.Heartbeat:Connect(function()
 		end
 	else
 		labelLetraContainer.Visible = false; grandeFrame.Visible = false; grandeAtivo = false; imgFury.Visible = false; imgTails.Visible = false; imgKnuckles.Visible = false
+		labelGlow.TextTransparency = 1; labelGlow.Text = ""
 		legendaVisivel = false; furyAnterior = false; tailsImageAtiva = false; knucklesImageAtiva = false; ultimaLetra = ""; pararMovimentoCortina(); pararMovimentoCortinaKnuckles(); esconderPlacaInstant()
 		pararParticulasAmy()
+		if palcoMetalAtivo or chamasMetalAtivas or cinemaMetalTop then limparMetal() end
 		if textoEspecialAtivo then textoEspecialAtivo = false; for _, lbl in ipairs(letrasEspeciais) do if lbl then lbl:Destroy() end end; letrasEspeciais = {} end
 	end
 end)
@@ -1818,7 +2840,7 @@ local function pararLms(motivo)
 end
 
 task.spawn(function()
-	while true do
+	while not LMS_MORTO do
 		task.wait(0.5); local soloTheme = acharSoloTheme()
 		if not soloTheme then if musicaAutoAtiva then pararLms("SoloTheme sumiu") end; continue end
 		if travaAteParar then if not algumLmsTocando(soloTheme) then travaAteParar = false end; continue end
@@ -1852,5 +2874,6 @@ task.spawn(function()
 	end
 end)
 
-print("✅ v57 COMPLETO Carregado! TODOS OS EFEITOS RESTAURADOS (Sonic, Knuckles, Silver, Amy).")
+print("✅ v58 COMPLETO Carregado! Letras ÚNICAS por personagem (Sonic, Amy, Eggman, Metal, Knuckles, Tails, Silver).")
+print("🚨 Botão de emergência ao lado da notificação (baixo esquerda) para desligar a LMS inteira.")
 print("🎚️ Sync: [ = tarde | ] = cedo | \\ = ver tempo")
